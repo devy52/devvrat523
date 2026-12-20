@@ -138,17 +138,20 @@
     box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px rgba(0,0,0,.5);
   }
   .schem-frame .rivet{ position:absolute; width:5px; height:5px; border-radius:50%; background:#000; box-shadow:0 1px 0 rgba(255,255,255,.12); z-index:3; }
-  .schem-titlebar{ display:flex; align-items:center; gap:6px; padding:10px 18px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .schem-titlebar{ display:flex; align-items:center; gap:6px; padding:10px 24px; border-bottom:1px solid rgba(255,255,255,.06); }
   .schem-titlebar .td{ width:6px; height:6px; border-radius:50%; background:#33383e; }
   .schem-titlebar .path{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.04em; color:var(--ink-2); }
   .schem-inner{ background:#060708; border-radius:20px; overflow:hidden; }
   .schem-viewport{
     position:relative; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
-    height:420px; scrollbar-width:thin;
+    height:490px; scrollbar-width:thin; scrollbar-color:#2b2f34 #060708; cursor:grab;
   }
+  .schem-viewport.dragging{ cursor:grabbing; }
   .schem-viewport::-webkit-scrollbar{ height:6px; }
+  .schem-viewport::-webkit-scrollbar-track{ background:#060708; }
   .schem-viewport::-webkit-scrollbar-thumb{ background:#2b2f34; border-radius:3px; }
-  .schem-track{ position:relative; display:flex; align-items:center; height:100%; padding:0 60px; gap:clamp(70px,9vw,150px); width:max-content; }
+  .schem-viewport::-webkit-scrollbar-thumb:hover{ background:#3f454d; }
+  .schem-track{ position:relative; display:flex; align-items:center; height:100%; padding:24px 44px; gap:clamp(54px,6.8vw,112px); width:max-content; min-width:100%; justify-content:space-between; user-select:none; -webkit-user-select:none; }
   #schem-wires{ position:absolute; top:0; left:0; pointer-events:none; z-index:1; overflow:visible; }
   #schem-wires path{ stroke:rgba(255,255,255,.10); stroke-width:1; fill:none; transition:stroke .4s ease, stroke-width .4s ease; }
   #schem-wires path.lit{ stroke-width:1.5; stroke:var(--lit,#fff); filter:drop-shadow(0 0 3px var(--lit,#fff)); stroke-dasharray:3 8; animation:travel 2s linear infinite; }
@@ -180,6 +183,12 @@
   .chip{ font-family:'IBM Plex Mono',monospace; font-size:10px; padding:5px 10px; border-radius:6px; background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--ink-1); }
   .proj-stat{ font-family:'IBM Plex Mono',monospace; white-space:nowrap; }
   .proj-stat b{ color:var(--c-system); font-size:16px; } .proj-stat span{ font-size:9px; color:var(--ink-2); letter-spacing:.08em; text-transform:uppercase; margin-left:5px; }
+  .mini-bench{ width:100%; border-collapse:collapse; margin:0 0 18px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-1); }
+  .mini-bench th, .mini-bench td{ text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  .mini-bench th{ font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); font-weight:500; }
+  .mini-bench td b{ color:var(--c-output); font-weight:600; }
+  .mini-bench tr:last-child td{ border-bottom:none; }
+  @media (max-width:640px){ .schem-frame .rivet{ display:none; } .mini-bench{ font-size:10px; } .mini-bench th, .mini-bench td{ padding:6px 6px; } }
 
   /* ---------- capabilities ---------- */
   .cap-group{ margin-bottom:22px; }
@@ -227,12 +236,13 @@
   <ul class="navlinks">
     <li><a href="#method">Method</a></li>
     <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#systems">Systems</a></li>
     <li><a href="#side-builds">Side Builds</a></li>
     <li><a href="#capabilities">Capabilities</a></li>
     <li><a href="#credentials">Credentials</a></li>
   </ul>
-  <div class="status"><span class="led"></span>transmitting</div>
+  <div class="status"><span class="led"></span>open to work</div>
 </nav>
 
 <section class="section hero" id="input">
@@ -245,20 +255,20 @@
     <div class="tline" id="line2"><span class="prompt-sym">$</span> <span class="typed-cmd" id="type2"></span><span class="cursor" id="cur2"></span></div>
     <p class="mission" id="out2">Building deterministic, auditable RAG, agentic AI, and computer vision systems — the LLM extracts and explains, code decides.</p>
   </div>
-  <div class="meta-row">Hyderabad, India · Open to AI/ML &amp; QA-adjacent roles</div>
+  <div class="meta-row">Hyderabad, India · Open to AI/ML Engineer &amp; AI Evaluation roles</div>
   <div class="meta-row">B.Tech CSE (AI &amp; ML) · VNR VJIET · May 2021 – Jun 2025 · CGPA 8.3/10</div>
   <div class="links">
-    <a class="pill" href="mailto:devy522003@gmail.com" id="emailPill">Email</a>
+    <a class="pill" href="mailto:devy522003@gmail.com" id="emailPill" title="Open mail client and copy address">Email</a>
     <a class="pill" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn</a>
     <a class="pill" href="https://github.com/devy52" target="_blank" rel="noopener">GitHub</a>
     <a class="pill" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener" id="resumePill">Resume (PDF) ↗</a>
   </div>
   <div class="stat-row">
     <div class="stat"><b class="mono">07</b><span>Systems shipped</span></div>
-    <div class="stat"><b class="mono">377</b><span>KalibRAG eval tests</span></div>
+    <div class="stat"><b class="mono">420</b><span>KalibRAG tests (beta)</span></div>
     <div class="stat"><b class="mono">10</b><span>IBM courses completed</span></div>
   </div>
-  <div class="domain-tags"><span class="dchip mono">RAG</span><span class="dchip mono">Agentic AI</span><span class="dchip mono">FastAPI</span><span class="dchip mono">Computer Vision</span></div>
+  <div class="domain-tags"><span class="dchip mono">RAG</span><span class="dchip mono">RAG Eval</span><span class="dchip mono">Agentic AI</span><span class="dchip mono">FastAPI</span><span class="dchip mono">Computer Vision</span></div>
 </section>
 
 <section class="section" id="method">
@@ -278,8 +288,8 @@
   <h2 class="stitle">How the pieces connect</h2>
   <p class="subcap">A schematic of this page, mapped as a network. Drag or scroll sideways to explore; click a node to jump to that section.</p>
   <div class="schem-frame" style="position:relative;">
-    <span class="rivet" style="top:12px;left:12px;"></span><span class="rivet" style="top:12px;right:12px;"></span>
-    <span class="rivet" style="bottom:12px;left:12px;"></span><span class="rivet" style="bottom:12px;right:12px;"></span>
+    <span class="rivet" style="top:8px;left:8px;"></span><span class="rivet" style="top:8px;right:8px;"></span>
+    <span class="rivet" style="bottom:8px;left:8px;"></span><span class="rivet" style="bottom:8px;right:8px;"></span>
     <div class="schem-inner">
       <div class="schem-titlebar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/architecture.map</span></div>
     <div class="schem-viewport" id="schemViewport">
@@ -318,6 +328,24 @@
   <div class="schem-hint">← drag / scroll to explore · click a node to jump →</div>
 </section>
 
+<section class="section" id="experience">
+  <div class="tag">$ cat experience.log</div>
+  <h2 class="stitle">Experience</h2>
+  <div class="card proj terminal-panel">
+    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/experience/hdlc_internship.log</span></div>
+    <div class="proj-head"><h3>HDLC Technologies <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Software Developer Intern (Python Programming)</span></h3><span class="flag">Internship</span></div>
+    <p class="ctx">Jun 2023 – Jul 2023 · Remote · AICTE-listed 8-week program · Cert ID: HDLC/IT/JN/3004</p>
+    <p class="desc">Completed an 8-week remote AICTE-listed internship in Python programming; developed and delivered assigned application tasks per project specifications.</p>
+    <div class="proj-foot">
+      <div class="chips"><span class="chip">Python</span><span class="chip">Application Development</span><span class="chip">Remote</span></div>
+      <div class="proj-stat mono"><b>08</b><span>weeks</span></div>
+    </div>
+    <div class="proj-links">
+      <a class="pill sm" href="HDLC_Internship_Certificate.pdf" target="_blank" rel="noopener">Certificate ↗</a>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="systems">
   <div class="tag">$ ls ~/systems --verbose</div>
   <h2 class="stitle">Seven shipped systems</h2>
@@ -327,13 +355,36 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/reposage.py</span></div>
     <div class="proj-head"><h3>RepoSage <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Cited-RAG Support Copilot</span></h3><span class="flag">Flagship</span></div>
     <p class="ctx">Dec 2026 · FastAPI docs &amp; issues copilot</p>
-    <p class="desc">Cited-RAG and bounded-agent copilot over the FastAPI repository's docs and issues: hybrid retrieval (pgvector + full-text search, reciprocal rank fusion, reranking), code-validated citations, and explicit refusal on weak evidence. Enforces retrieval-time ACLs across two tenants with layered prompt-injection defenses — achieving 0 cross-tenant leaks and 0% attack success on offline security suites, with a human-approval gate on maintainer replies and 139 tests in CI.</p>
+    <p class="desc">Cited-RAG and bounded-agent copilot over the FastAPI repository's docs and issues: hybrid retrieval (pgvector + PostgreSQL FTS, RRF, MiniLM cross-encoder reranking), code-validated citations, and explicit refusal on weak evidence. Enforces SQL-level ACLs across two simulated tenants with layered prompt-injection defenses — achieving 0 leaks (12 ACL cases) and 0% attack success (16 injection cases) on offline suites, a SHA-256 human-approval gate on maintainer replies, and 139 pytest passed in CI (120 unit, 13 security, 6 E2E). Full Config A–E live ablation awaits provider keys and ingested DB.</p>
     <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Postgres/pgvector</span><span class="chip">Next.js</span><span class="chip">EvalKit</span></div>
-      <div class="proj-stat mono"><b>139</b><span>CI tests</span></div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Postgres/pgvector</span><span class="chip">Next.js</span><span class="chip">Cross-Encoder</span></div>
+      <div class="proj-stat mono"><b>139</b><span>CI tests passed</span></div>
     </div>
     <div class="proj-links">
       <a class="pill sm" href="https://github.com/devy52/RepoSage" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="card proj terminal-panel" id="proj-kalibrag">
+    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/kalibrag.py</span></div>
+    <div class="proj-head"><h3>KalibRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Claim-Proof RAG Evaluation Framework</span></h3><span class="flag">Beta · v0.3.6</span></div>
+    <p class="ctx">Open-source Evaluation Harness · TestPyPI pre-release · Dec 2026</p>
+    <p class="desc">Standalone, config-driven evaluation framework for claim-proof faithfulness and subgraph grounding across RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 smoke matrix, 420 passing tests (0 skipped), pyright clean, and bandit clean (0 Medium/High). Shadow-benchmarked against ragas, ragchecker, trulens, and deepeval:</p>
+    <table class="mini-bench">
+      <thead><tr><th>Benchmark</th><th>kalibrag</th><th>ragas</th><th>deepeval</th></tr></thead>
+      <tbody>
+        <tr><td>Pooled-1800 (ITT Acc / AUC)</td><td><b>80.9% / 0.840</b></td><td>72.4% / 0.752</td><td>54.9% / 0.569</td></tr>
+        <tr><td>Core-700 (ITT Acc / AUC)</td><td><b>83.4% / 0.873</b></td><td>72.6% / 0.751</td><td>—</td></tr>
+        <tr><td>RAGBench N=60 (ITT Acc / Err)</td><td><b>78.3% / 0.0%</b></td><td>60.0% / 6.7%</td><td>35.0% / 28.3%</td></tr>
+        <tr><td>FRAMES Arm B (Abstention)</td><td><b>100% / 1.000</b></td><td>52.0% / 0.542</td><td>44.0% / 0.500</td></tr>
+      </tbody>
+    </table>
+    <div class="proj-foot">
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pydantic v2</span><span class="chip">LiteLLM</span><span class="chip">RAG Evaluation</span><span class="chip">pytest</span><span class="chip">pyright</span></div>
+      <div class="proj-stat mono"><b>420</b><span>passing tests</span></div>
+    </div>
+    <div class="proj-links">
+      <a class="pill sm" href="https://github.com/devy52/kalibrag" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 
@@ -341,7 +392,7 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/jobshield.py</span></div>
     <div class="proj-head"><h3>JobShield <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Evidence-Grounded Job Scam Verification Agent</span></h3><span class="flag">Live</span></div>
     <p class="ctx">AMD Developer Hackathon, ACT II — Unicorn Track · Redesigned Jul–Dec 2026</p>
-    <p class="desc">Tool-calling agent that verifies job postings and off-platform recruiter messages against live evidence: WHOIS domain age, web search, typosquat similarity to confirmed official domains, and live ATS hiring footprint. Scoring stays out of the LLM — a pure-Python, point-by-point risk ledger overrides any model score, with a code-only fallback. Benchmarked on 60 real-world cases (30 scams / 30 legitimate across India, US, UK, Global): 0.920 Precision, 0.767 Recall, 0.850 Accuracy, 0 runtime errors.</p>
+    <p class="desc">Tool-calling agent that verifies job postings and off-platform recruiter messages against live evidence: WHOIS domain age, web search, typosquat similarity to confirmed official domains, and live ATS hiring footprint. Scoring stays out of the LLM — a pure-Python, point-by-point risk ledger overrides any model score, with a code-only fallback. Benchmarked on 60 real-world cases (30 scams / 30 legitimate across India, US, UK, Global): 0.920 Precision, 0.767 Recall, 0.836 F1, 0.850 Accuracy, 0 runtime errors.</p>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Tool-Calling Agent</span><span class="chip">Docker</span><span class="chip">Render</span></div>
       <div class="proj-stat mono"><b>0.920</b><span>precision (60-case eval)</span></div>
@@ -356,42 +407,36 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/graphrag.py</span></div>
     <div class="proj-head"><h3>GraphRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Dual-Store Enterprise Retrieval</span></h3></div>
     <p class="ctx">Enterprise RAG System · Oct 2026</p>
-    <p class="desc">Dual-store Neo4j and pgvector GraphRAG system with LangGraph evidence refinement, an AST citation gate, and a Material 3 UI. Built across 37 phases with a 3-run empirical benchmark.</p>
+    <p class="desc">Dual-store Neo4j and pgvector GraphRAG over arXiv papers with bounded LangGraph evidence refinement (~399ms), a deterministic AST citation gate, and a Material 3 UI. Evaluated across 3 independent runs with 100% retrieval and routing determinism across all 50 canonical queries (P50 latency 5.9s, dominated by remote inference transit):</p>
+    <table class="mini-bench">
+      <thead><tr><th>50-Q Metric</th><th>Vector Baseline</th><th>Hybrid GraphRAG</th><th>Gain</th></tr></thead>
+      <tbody>
+        <tr><td>Fact Score (Mean)</td><td>0.542</td><td><b>0.872 ± 0.006</b></td><td>+61.0%</td></tr>
+        <tr><td>Strict Success Rate</td><td>35.0% (14/40)</td><td><b>75.0% (30 ± 1/40)</b></td><td>+114.3%</td></tr>
+        <tr><td>3-Hop Fact Score</td><td>0.400</td><td><b>0.967 ± 0.029</b></td><td>+141.7%</td></tr>
+        <tr><td>OOS Abstention / Invalid Cites</td><td>10/10 / 0.0%</td><td><b>10/10 / 0.0%</b></td><td>Tied</td></tr>
+      </tbody>
+    </table>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">Neo4j</span><span class="chip">pgvector</span><span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
-      <div class="proj-stat mono"><b>37</b><span>phases shipped</span></div>
+      <div class="proj-stat mono"><b>+61%</b><span>fact score vs vector</span></div>
     </div>
     <div class="proj-links">
       <a class="pill sm" href="https://github.com/devy52/GraphRAG-For-Enterprise-Data-Arxiv-" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 
-  <div class="card proj terminal-panel" id="proj-kalibrag">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/kalibrag.py</span></div>
-    <div class="proj-head"><h3>KalibRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Claim-Proof Faithfulness Verification &amp; Grounding</span></h3></div>
-    <p class="ctx">Research &amp; Evaluation Framework · Dec 2026</p>
-    <p class="desc">Standalone evaluation and verification framework for claim-proof faithfulness and subgraph grounding across RAG and GraphRAG pipelines. Benchmarked across N=1,800 and N=900 runs with 377 passing tests (0 skipped) and pyright clean.</p>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">RAG Evaluation</span><span class="chip">Subgraph Grounding</span><span class="chip">pytest</span><span class="chip">pyright</span></div>
-      <div class="proj-stat mono"><b>377</b><span>passing tests</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/kalibrag" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
   <div class="card proj terminal-panel" id="proj-pdos">
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/pdos.ts</span></div>
     <div class="proj-head"><h3>PDOS <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Private Discovery Oracle System</span></h3></div>
-    <p class="ctx">lablab.ai AI Factory Hackathon · Aug 2026</p>
-    <p class="desc">Enterprise RAG system with three-tier, clearance-gated retrieval (All Staff / Management / Executive) via Postgres RLS and a human-in-the-loop HR approval workflow for above-clearance document hits. Hybrid retrieval pipeline: pgvector HNSW + full-text search + reciprocal rank fusion, reranked with a Fireworks-hosted Qwen3 model. Architecture, retrieval strategy, and security model are mine — implementation generated on native.builder's AI app-builder platform from my spec.</p>
+    <p class="ctx">lablab.ai AI Factory Hackathon · Aug 2026 · Demo backend retired</p>
+    <p class="desc">Enterprise RAG system with three-tier, clearance-gated retrieval (All Staff / Management / Executive) via Postgres RLS and a human-in-the-loop HR approval workflow for above-clearance document hits. Hybrid retrieval pipeline: pgvector HNSW + full-text search + reciprocal rank fusion, reranked with a Fireworks-hosted Qwen3 model. Architecture, retrieval strategy, and RLS security model designed by me; UI scaffolded on native.builder from my spec.</p>
     <div class="proj-foot">
       <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Postgres/pgvector</span><span class="chip">Supabase RLS</span><span class="chip">Fireworks AI</span></div>
       <div class="proj-stat mono"><b>03</b><span>clearance tiers</span></div>
     </div>
     <div class="proj-links">
       <a class="pill sm" href="https://github.com/devy52/PDOS-Private-Document-Oracle-System" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="pill sm" href="https://pdos.nativelyai.app" target="_blank" rel="noopener">Live System (Backend Stopped) ↗</a>
     </div>
   </div>
 
@@ -399,10 +444,10 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/tenantbook.py</span></div>
     <div class="proj-head"><h3>TenantBook <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Multi-Tenant Booking &amp; Scheduling API</span></h3></div>
     <p class="ctx">Backend Infrastructure · Aug 2026</p>
-    <p class="desc">Multi-tenant booking backend with database-enforced tenant isolation (Postgres Row-Level Security), JWT authentication, and role guards. Prevents double-booking under concurrency via an interval-overlap pre-check backed by a Postgres GiST exclusion constraint, paired with per-tenant Redis token-bucket rate limiting and idempotent Celery reminder jobs covered by a pytest suite.</p>
+    <p class="desc">Multi-tenant booking backend with database-enforced tenant isolation (Postgres Row-Level Security), JWT authentication, and role guards. Prevents double-booking under concurrency via an interval-overlap pre-check backed by a Postgres GiST exclusion constraint, paired with per-tenant Redis token-bucket rate limiting and idempotent Celery reminder jobs (52 pytest passed, 400/400 statements covered).</p>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2.0</span><span class="chip">PostgreSQL RLS</span><span class="chip">Redis</span><span class="chip">Celery</span></div>
-      <div class="proj-stat mono"><b>13</b><span>phases shipped</span></div>
+      <div class="proj-stat mono"><b>100%</b><span>test cov (52 tests)</span></div>
     </div>
     <div class="proj-links">
       <a class="pill sm" href="https://github.com/devy52/TenantBook-API-Backend" target="_blank" rel="noopener">GitHub ↗</a>
@@ -412,7 +457,7 @@
   <div class="card proj terminal-panel" id="proj-mctft">
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/mc_tft.py</span></div>
     <div class="proj-head"><h3>MC-TFT <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Multi-Camera Target Face Tracking System</span></h3></div>
-    <p class="ctx">B.Tech Major Project</p>
+    <p class="ctx">B.Tech Major Project · 2025</p>
     <p class="desc">Real-time pipeline detecting, recognizing, and tracking a target person across 4 simultaneous, non-overlapping CCTV streams via face embeddings and cosine-similarity matching. Compared MTCNN, RetinaFace, and YOLOv8-Face on structured evaluation and selected RetinaFace. Resolved occlusion-induced identity drift, low-light embedding mismatches, and multi-stream latency under load, with a Flask dashboard for live monitoring.</p>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">RetinaFace</span><span class="chip">ArcFace</span><span class="chip">CSRT</span><span class="chip">GFPGAN</span><span class="chip">Flask</span><span class="chip">OpenCV</span></div>
@@ -434,18 +479,12 @@
     <div class="side-item">
       <div class="row1"><h4>NestLoc</h4><span class="side-status">v1.0 MVP + v2.0 Hardened</span></div>
       <p class="oneliner">Family location-safety &amp; SOS Android app: auto-triggers GPS on a home geofence, converts coordinates to offline DigiPin (India Post's digital address code), with named places, live family map, 15 Supabase migrations, and 27 unit test tasks passing — built for my own family.</p>
-      <div class="workflow">Ideate: <b>Claude</b> + <b>Perplexity</b> → Docs: <b>Claude</b> (PRD/TRD/design) → Build: <b>Antigravity</b> → Audit: <b>GPT</b> → Review: <b>Claude</b></div>
       <div class="stack">Kotlin · Jetpack Compose · Supabase · FCM</div>
     </div>
     <div class="side-item">
       <div class="row1"><h4>Email Classifier</h4><span class="side-status">Code complete · 222 tests</span></div>
       <p class="oneliner">Privacy-first Gmail classifier and Telegram alert daemon featuring an Indian PII detector and React SPA — pending user OAuth/key setup and real-mailbox calibration.</p>
       <div class="stack">Python · LangGraph · FastAPI · React</div>
-    </div>
-    <div class="side-item">
-      <div class="row1"><h4>Feedback Bot</h4><span class="side-status">n8n automation</span></div>
-      <p class="oneliner">Telegram-based capture tool: raw ideas and bugs sent on the go get tagged, prioritized, and cleaned by an LLM into ready-to-use prompts for coding agents, with a weekly digest and voice-note support.</p>
-      <div class="stack">n8n · Telegram Bot API · Notion API</div>
     </div>
   </div>
 </section>
@@ -459,7 +498,7 @@
   <div class="cap-group"><div class="cap-label mono">Backend &amp; Databases</div><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2.0 (async)</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Row-Level Security</span><span class="chip">Neo4j</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Supabase</span><span class="chip">SQL</span><span class="chip">REST APIs</span><span class="chip">pandas</span></div></div>
   <div class="cap-group"><div class="cap-label mono">ML &amp; Computer Vision</div><div class="chips"><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">HF Transformers</span><span class="chip">RetinaFace</span><span class="chip">ArcFace</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">GFPGAN</span></div></div>
   <div class="cap-group"><div class="cap-label mono">Frontend, Tools &amp; Delivery</div><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Streamlit</span><span class="chip">Flask</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">Git</span><span class="chip">Render</span><span class="chip">Deterministic AI Workflows</span></div></div>
-  <div class="cap-group muted"><div class="cap-label mono">Exploratory / course-wired</div><div class="chips"><span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">MCP Agents</span><span class="chip">LlamaIndex</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span><span class="chip">n8n</span></div></div>
+  <div class="cap-group muted"><div class="cap-label mono">Exploratory / course-wired</div><div class="chips"><span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">MCP Agents</span><span class="chip">LlamaIndex</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span></div></div>
 </section>
 
 <section class="section" id="credentials">
@@ -488,14 +527,14 @@
   <div class="card cred-card terminal-panel">
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/credentials/ictrd_data_science.cert</span></div>
     <div class="name">Certified Data Science Associate Program</div>
-    <div class="issuer mono">ICTRD Kaushalpith</div>
+    <div class="issuer mono">ICTRD Kaushalpith · ID: AZ99044772</div>
   </div>
 </section>
 
 <section class="section outro" id="outro">
   <div class="tag">$ contact --init</div>
   <h2>Build something that has to hold up in the real world.</h2>
-  <p>Open to AI/ML and QA-adjacent roles. Email is the fastest route.</p>
+  <p>Open to AI/ML Engineer and AI Evaluation roles. Email is the fastest route.</p>
   <div class="links">
     <a class="pill" href="mailto:devy522003@gmail.com">Email</a>
     <a class="pill" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn</a>
@@ -503,12 +542,12 @@
     <a class="pill" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
   </div>
 </section>
-<footer>Devvrat Yadav · Hyderabad, India · built and iterated with AI tooling under my direction</footer>
+<footer>Devvrat Yadav · Hyderabad, India · © 2026</footer>
 
 <script>
 /* ---- scroll-spy nav ---- */
 const links = document.querySelectorAll('.navlinks a');
-const navSections = ['method','architecture','systems','side-builds','capabilities','credentials'].map(id=>document.getElementById(id));
+const navSections = ['method','architecture','experience','systems','side-builds','capabilities','credentials'].map(id=>document.getElementById(id));
 const navIo = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
@@ -525,20 +564,27 @@ const viewport = document.getElementById('schemViewport');
 const track = document.getElementById('schemTrack');
 const svg = document.getElementById('schem-wires');
 
-const methodIds=['s-m1','s-m2','s-m3','s-m4'];
-const sysIds=['s-reposage','s-jobshield','s-graphrag','s-kalibrag','s-pdos','s-tenantbook','s-mctft'];
-const outIds=['s-side','s-cap','s-cred'];
-const CONN = [];
-methodIds.forEach(m=>CONN.push(['s-input',m]));
-methodIds.forEach(m=>sysIds.forEach(s=>CONN.push([m,s])));
-sysIds.forEach(s=>outIds.forEach(o=>CONN.push([s,o])));
-outIds.forEach(o=>CONN.push([o,'s-outro']));
+/* Curated semantic connections instead of uniform all-to-all mesh */
+const CONN = [
+  ['s-input','s-m1'], ['s-input','s-m2'], ['s-input','s-m3'], ['s-input','s-m4'],
+  ['s-m1','s-jobshield'], ['s-m1','s-tenantbook'], ['s-m1','s-mctft'],
+  ['s-m2','s-kalibrag'], ['s-m2','s-graphrag'], ['s-m2','s-jobshield'],
+  ['s-m3','s-reposage'], ['s-m3','s-pdos'], ['s-m3','s-jobshield'],
+  ['s-m4','s-reposage'], ['s-m4','s-kalibrag'], ['s-m4','s-graphrag'], ['s-m4','s-tenantbook'],
+  ['s-reposage','s-cap'], ['s-reposage','s-cred'],
+  ['s-jobshield','s-side'], ['s-jobshield','s-cap'],
+  ['s-graphrag','s-cap'], ['s-graphrag','s-cred'],
+  ['s-kalibrag','s-cap'], ['s-kalibrag','s-cred'],
+  ['s-pdos','s-cap'], ['s-tenantbook','s-cap'],
+  ['s-mctft','s-side'], ['s-mctft','s-cap'],
+  ['s-side','s-outro'], ['s-cap','s-outro'], ['s-cred','s-outro']
+];
 
-function nodeCenter(id){
+function nodeMetrics(id){
   const el = document.querySelector(`.schem-node[data-id="${id}"] .schem-dot`);
   const tRect = track.getBoundingClientRect();
   const r = el.getBoundingClientRect();
-  return { x: r.left - tRect.left + viewport.scrollLeft + r.width/2, y: r.top - tRect.top + r.height/2 };
+  return { x: r.left - tRect.left + r.width/2, y: r.top - tRect.top + r.height/2, rad: r.width/2 };
 }
 function drawWires(){
   const w = track.scrollWidth, h = track.clientHeight;
@@ -546,10 +592,12 @@ function drawWires(){
   svg.style.width = w+'px'; svg.style.height = h+'px';
   svg.innerHTML = '';
   CONN.forEach(([a,b])=>{
-    const p1 = nodeCenter(a), p2 = nodeCenter(b);
-    const midX = (p1.x+p2.x)/2;
+    const p1 = nodeMetrics(a), p2 = nodeMetrics(b);
+    const x1 = p1.x + p1.rad, y1 = p1.y;
+    const x2 = p2.x - p2.rad, y2 = p2.y;
+    const midX = (x1+x2)/2;
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', `M ${p1.x},${p1.y} C ${midX},${p1.y} ${midX},${p2.y} ${p2.x},${p2.y}`);
+    path.setAttribute('d', `M ${x1},${y1} C ${midX},${y1} ${midX},${y2} ${x2},${y2}`);
     path.dataset.a = a; path.dataset.b = b;
     svg.appendChild(path);
   });
@@ -579,23 +627,41 @@ document.querySelectorAll('.schem-node').forEach(node=>{
   });
 });
 viewport.addEventListener('wheel', e=>{
-  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); viewport.scrollLeft += e.deltaY; }
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    const canScroll = viewport.scrollWidth > viewport.clientWidth + 1;
+    if (canScroll) { e.preventDefault(); viewport.scrollLeft += e.deltaY; }
+  }
 }, {passive:false});
 
-/* ---- hero boot sequence ---- */
+/* Pointer drag-to-pan without hijacking node clicks */
+let isDown = false, startX = 0, startScroll = 0, dragged = false;
+viewport.addEventListener('pointerdown', e=>{
+  if (e.button !== 0 || e.pointerType === 'touch') return;
+  isDown = true; dragged = false; startX = e.clientX; startScroll = viewport.scrollLeft;
+  viewport.classList.add('dragging');
+});
+window.addEventListener('pointermove', e=>{
+  if (!isDown) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 4) dragged = true;
+  viewport.scrollLeft = startScroll - dx;
+});
+window.addEventListener('pointerup', ()=>{
+  if (!isDown) return;
+  isDown = false; viewport.classList.remove('dragging');
+});
+viewport.addEventListener('click', e=>{
+  if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+}, true);
+
+/* ---- hero boot sequence (keeps h1 & mission immediately visible for LCP) ---- */
 (function(){
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const type1 = document.getElementById('type1'), cur1 = document.getElementById('cur1');
-  const out1 = document.getElementById('out1');
-  const line2 = document.getElementById('line2'), type2 = document.getElementById('type2'), cur2 = document.getElementById('cur2');
-  const out2 = document.getElementById('out2');
+  const type2 = document.getElementById('type2'), cur2 = document.getElementById('cur2');
   const cmd1 = 'WhoAmI', cmd2 = 'cat mission.txt';
 
   if(reduced){ type1.textContent = cmd1; type2.textContent = cmd2; return; }
-
-  out1.classList.add('js-pending');
-  line2.classList.add('js-pending');
-  out2.classList.add('js-pending');
 
   function typeInto(el, text, speed, done){
     let i = 0;
@@ -608,16 +674,10 @@ viewport.addEventListener('wheel', e=>{
   cur1.classList.add('show');
   typeInto(type1, cmd1, 32, ()=>{
     cur1.classList.remove('show');
-    setTimeout(()=>{
-      out1.classList.add('show');
-      setTimeout(()=>{
-        line2.classList.add('show'); cur2.classList.add('show');
-        typeInto(type2, cmd2, 26, ()=>{
-          cur2.classList.remove('show');
-          setTimeout(()=> out2.classList.add('show'), 120);
-        });
-      }, 260);
-    }, 120);
+    cur2.classList.add('show');
+    typeInto(type2, cmd2, 26, ()=>{
+      cur2.classList.remove('show');
+    });
   });
 })();
 
@@ -635,7 +695,7 @@ viewport.addEventListener('wheel', e=>{
   });
 })();
 
-window.addEventListener('load', drawWires);
+window.addEventListener('load', ()=>{ drawWires(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires); });
 window.addEventListener('resize', ()=>{ clearTimeout(window._rw); window._rw = setTimeout(drawWires, 150); });
 </script>
 </body>

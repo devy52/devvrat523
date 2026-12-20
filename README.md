@@ -4,8 +4,9 @@ Personal portfolio hosted via GitHub Pages at **https://devy52.github.io/devvrat
 
 ## Contents
 
-- `index.html` — Single-file static portfolio (HTML/CSS/JS) with interactive architecture schematic, shipped systems, side builds, capabilities, and credentials.
+- `index.html` — Single-file static portfolio (HTML/CSS/JS) with interactive architecture schematic, experience, shipped systems, side builds, capabilities, and credentials.
 - `Devvrat_Yadav_Resume.pdf` — Direct-hosted resume PDF linked from the portfolio.
+- `HDLC_Internship_Certificate.pdf` — AICTE-listed HDLC Technologies internship certificate linked from the Experience section.
 
 ## Local Preview
 
