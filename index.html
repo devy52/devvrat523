@@ -4,758 +4,1991 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devvrat Yadav — AI Engineer</title>
-<meta name="description" content="Devvrat Yadav — AI Engineer building deterministic, auditable RAG, agentic AI, FastAPI backends, and computer vision systems.">
+<meta name="description" content="Devvrat Yadav — AI Engineer building deterministic, auditable RAG, evaluation harnesses, tool-calling agents, and FastAPI backends.">
 <meta property="og:title" content="Devvrat Yadav — AI Engineer">
-<meta property="og:description" content="Building deterministic, auditable RAG, agentic AI, FastAPI backends, and computer vision systems — the LLM extracts and explains, code decides.">
+<meta property="og:description" content="LLMs extract and explain. Code decides. Deterministic RAG, evaluation harnesses, agents, and FastAPI backends.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devy52.github.io/devvrat523/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Crect width=%2220%22 height=%2220%22 rx=%223%22 fill=%22%2314110F%22/%3E%3Cpath d=%22M10 3 L10 12 M10 12 L5 17 M10 12 L15 17 M10 8.5 L6 6 M10 8.5 L14 6%22 stroke=%22%23C97C3D%22 stroke-width=%221.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Crect width=%2220%22 height=%2220%22 rx=%223%22 fill=%22%2314110F%22/%3E%3Cpath d=%22M10 3 L10 12 M10 12 L5 17 M10 12 L15 17 M10 8.5 L6 6 M10 8.5 L14 6%22 stroke=%22%23e5a94c%22 stroke-width=%221.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-0:#07080a; --bg-1:#0d0f12; --bg-2:#141619;
-    --ink-0:#eef1f2; --ink-1:#a6acb3; --ink-2:#868d95; --line:rgba(255,255,255,.07);
-    --c-input:#e0a344; --c-method:#e8834f; --c-system:#4fd1c5; --c-output:#6fcf7d;
-    --term:#52e88d;
-    --ease: cubic-bezier(.22,1,.36,1);
-    --maxw: 900px;
+    --bg-0:#09090b;
+    --bg-1:#101114;
+    --bg-2:#16181d;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --ink-0:#f3f1ed;
+    --ink-1:#a3a3ab;
+    --ink-2:#71717a;
+    --accent:#e5a94c;
+    --accent-dim:rgba(229,169,76,.14);
+    --ok:#4fd1c5;
+    --ok-dim:rgba(79,209,197,.12);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --maxw:1240px;
+    --nav-h:68px;
   }
-  .cursor{ display:inline-block; width:7px; height:12px; background:var(--term); margin-left:3px; animation:blink 1s steps(1) infinite; vertical-align:-1px; }
-  @keyframes blink{ 50%{ opacity:0; } }
-  @media (prefers-reduced-motion: reduce){ .cursor{ animation:none; } }
-  .termbar{
-    margin:-30px -30px 22px -30px; padding:9px 16px; display:flex; align-items:center; gap:6px;
-    border-bottom:1px solid var(--line); background:rgba(255,255,255,.02); border-radius:16px 16px 0 0;
-    position:relative; z-index:1;
-  }
-  .termbar .td{ width:6px; height:6px; border-radius:50%; background:#33383e; }
-  .termbar .path{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.04em; color:var(--ink-2); }
-  .terminal-panel{ position:relative; overflow:hidden; }
-  .terminal-panel::after{
-    content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 3px);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+
+  *, *::before, *::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; background:var(--bg-0); scrollbar-width:thin; scrollbar-color:#2a2c32 #09090b; }
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-track{ background:#09090b; }
+  ::-webkit-scrollbar-thumb{ background:#2a2c32; border-radius:4px; border:2px solid #09090b; }
+  ::-webkit-scrollbar-thumb:hover{ background:#3e4149; }
   body{
-    margin:0; background:var(--bg-0); color:var(--ink-0);
-    font-family:'Space Grotesk', sans-serif; -webkit-font-smoothing:antialiased;
+    margin:0;
+    background:var(--bg-0);
+    color:var(--ink-0);
+    font-family:'Space Grotesk', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    overflow-x:clip;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  button{ font-family:inherit; color:inherit; }
+  ::selection{ background:var(--accent); color:#09090b; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(20px, 4vw, 48px); }
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .kicker.ok{ color:var(--ok); }
+  .kicker.muted{ color:var(--ink-2); }
+  .dot-live{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--ok);
+    box-shadow:0 0 0 3px var(--ok-dim);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+  /* Subtle background texture */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      radial-gradient(ellipse 62% 44% at 78% 10%, rgba(229,169,76,.075), transparent 65%),
+      radial-gradient(ellipse 50% 38% at 14% 48%, rgba(79,209,197,.04), transparent 65%),
+      radial-gradient(rgba(255,255,255,.042) 1px, transparent 1px);
+    background-size:auto, auto, 28px 28px;
+    mask-image:radial-gradient(ellipse 95% 85% at 50% 28%, #000 35%, transparent 92%);
+    -webkit-mask-image:radial-gradient(ellipse 95% 85% at 50% 28%, #000 35%, transparent 92%);
+  }
+
+  /* ---------- Neural-Network Forward-Pass Spine (subtle left rail) ---------- */
+  .nn-spine{
+    position:fixed; left:18px; top:50%; transform:translateY(-50%);
+    z-index:30; display:flex; flex-direction:column; gap:18px;
+    pointer-events:auto;
+  }
+  .nn-spine::before{
+    content:''; position:absolute; left:50%; top:6px; bottom:6px; width:1px;
+    background:var(--line); transform:translateX(-50%); z-index:-1;
+  }
+  .nn-dot{
+    position:relative; width:9px; height:9px; border-radius:50%;
+    border:1.5px solid var(--line-strong); background:var(--bg-0);
+    transition:border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s;
+    display:block;
+  }
+  .nn-dot::after{
+    content:attr(data-label);
+    position:absolute; left:18px; top:50%; transform:translateY(-50%) translateX(-4px);
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--ink-1);
+    background:rgba(16,17,20,.94); border:1px solid var(--line);
+    padding:3px 7px; border-radius:5px; white-space:nowrap;
+    opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s var(--ease);
+  }
+  .nn-dot:hover::after, .nn-dot:focus-visible::after{ opacity:1; transform:translateY(-50%) translateX(0); }
+  .nn-dot.active{
+    border-color:var(--accent); background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-dim); transform:scale(1.25);
+  }
+  @media (max-width:1360px){ .nn-spine{ display:none; } }
+
+  /* ---------- How I Think (L1 — Branch -> Current + Personality) ---------- */
+  .think-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.08fr) minmax(0, .92fr);
+    gap:clamp(28px, 4.5vw, 60px);
+    align-items:center;
+    margin-bottom:36px;
+  }
+  .think-diagram{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 24px 18px;
+  }
+  .think-diagram svg{ width:100%; height:auto; display:block; }
+  .flow-line{
+    stroke-dasharray:420; stroke-dashoffset:420;
+    transition:stroke-dashoffset 1.3s var(--ease);
+  }
+  .reveal.in .flow-line{ stroke-dashoffset:0; }
+  .think-loop{
+    margin-top:12px; padding-top:12px; border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-2);
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  }
+  .think-loop b{ color:var(--ok); font-weight:500; }
+  .think-quote{
+    margin:0 0 18px;
+    font-size:clamp(20px, 2.2vw, 25px);
+    font-weight:500; line-height:1.4; letter-spacing:-.02em;
+    color:var(--ink-0);
+  }
+  .think-sub{ margin:0; font-size:14.5px; color:var(--ink-1); line-height:1.68; }
+  .traits-grid{
+    display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+    border-top:1px solid var(--line); border-left:1px solid var(--line);
+  }
+  .trait{
+    position:relative;
+    padding:22px 22px 24px;
+    border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+    transition:background .25s ease;
+  }
+  .trait::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:1.5px;
+    background:var(--accent); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s var(--ease);
+  }
+  .trait:hover{ background:var(--bg-1); }
+  .trait:hover::before{ transform:scaleX(1); }
+  .trait .idx{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--accent); letter-spacing:.12em;
+  }
+  .trait h4{ margin:8px 0 8px; font-size:17px; font-weight:600; letter-spacing:-.015em; }
+  .trait p{ margin:0; font-size:13.2px; color:var(--ink-1); line-height:1.6; }
+  @media (max-width:960px){
+    .think-grid{ grid-template-columns:1fr; }
+    .traits-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width:560px){ .traits-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Email copy pill & Start-with-context form ---------- */
+  .email-copy-pill{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:10px 16px; border-radius:999px;
+    background:var(--bg-1); border:1px solid var(--line-strong);
+    color:var(--ink-0); cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    transition:border-color .25s, color .25s, background .25s;
+  }
+  .email-copy-pill:hover{ border-color:var(--accent); background:var(--accent-dim); }
+  .email-copy-pill .copy-icon{ display:inline-flex; color:var(--ink-1); transition:color .2s; }
+  .email-copy-pill:hover .copy-icon, .email-copy-pill.copied .copy-icon{ color:var(--ok); }
+  .email-copy-pill.copied{ border-color:rgba(79,209,197,.45); }
+
+  .ctx-form{ display:flex; flex-direction:column; gap:16px; margin-top:16px; }
+  .ctx-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:540px){ .ctx-row{ grid-template-columns:1fr; } }
+  .ctx-field label{
+    display:block; margin-bottom:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2);
+  }
+  .ctx-field input, .ctx-field textarea{
+    width:100%; background:var(--bg-0); color:var(--ink-0);
+    border:none; border-bottom:1px solid var(--line-strong);
+    padding:10px 2px; font-family:'Space Grotesk', sans-serif; font-size:14px;
+    border-radius:0; resize:vertical;
+    transition:border-color .2s ease;
+  }
+  .ctx-field input:focus, .ctx-field textarea:focus{
+    outline:none; border-bottom-color:var(--accent);
+  }
+  .ctx-note{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--ink-2);
+  }
+
+  /* ---------- Sticky Nav + Scroll Progress ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    height:var(--nav-h);
+    background:rgba(9,9,11,.94);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .scroll-progress{
+    position:absolute; top:0; left:0; height:2px; width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--ok));
+    transition:width .06s linear;
+    pointer-events:none;
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; height:100%;
+    padding:0 clamp(20px, 4vw, 48px);
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{
+    text-decoration:none;
+    font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .brand span{ color:var(--accent); }
+  .nav-links{
+    display:flex; align-items:center; gap:28px;
+    list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    position:relative;
+    text-decoration:none;
+    font-size:13px; font-weight:500; color:var(--ink-1);
+    transition:color .25s ease;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:-2px; height:1.5px;
+    background:var(--accent); transform:scaleX(0); transform-origin:left;
+    transition:transform .3s var(--ease);
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--ink-0); }
+  .nav-links a.active::after, .nav-links a:hover::after{ transform:scaleX(1); }
+  .nav-actions{ display:flex; align-items:center; gap:10px; }
+  .nav-resume{
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    padding:8px 14px; border-radius:999px;
+    border:1px solid var(--line-strong);
+    color:var(--ink-0);
+    display:inline-flex; align-items:center; gap:6px;
+    white-space:nowrap;
+    transition:border-color .25s, background .25s, color .25s;
+  }
+  .nav-resume:hover{ border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+  .arrow{ display:inline-block; transition:transform .25s var(--ease); }
+  a:hover .arrow, button:hover .arrow{ transform:translate(2px, -2px); }
+
+  .menu-btn{
+    display:none; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:8px;
+    background:var(--bg-1); border:1px solid var(--line-strong);
+    cursor:pointer; padding:0;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after{
+    display:block; width:16px; height:1.5px; background:var(--ink-0); position:relative; transition:transform .25s var(--ease), opacity .2s;
+  }
+  .menu-btn span::before, .menu-btn span::after{ content:''; position:absolute; left:0; }
+  .menu-btn span::before{ top:-5px; }
+  .menu-btn span::after{ top:5px; }
+  .menu-btn[aria-expanded="true"] span{ background:transparent; }
+  .menu-btn[aria-expanded="true"] span::before{ transform:translateY(5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span::after{ transform:translateY(-5px) rotate(-45deg); }
+
+  .mobile-drawer{
+    display:none;
+    position:fixed; top:var(--nav-h); left:0; right:0; z-index:45;
+    background:rgba(12,12,15,.96);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+    padding:20px 24px 28px;
+    flex-direction:column; gap:6px;
+    transform:translateY(-10px); opacity:0;
+    transition:transform .3s var(--ease), opacity .25s ease;
+    pointer-events:none;
+  }
+  .mobile-drawer.open{ display:flex; transform:translateY(0); opacity:1; pointer-events:auto; }
+  .mobile-drawer a{
+    text-decoration:none; font-size:18px; font-weight:500;
+    padding:12px 0; border-bottom:1px solid var(--line); color:var(--ink-0);
+  }
+  .mobile-drawer a:last-child{ border-bottom:none; color:var(--accent); }
+  @media (max-width:860px){
+    .nav-links, .nav-resume{ display:none; }
+    .menu-btn{ display:flex; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    text-decoration:none; cursor:pointer;
+    font-size:13.5px; font-weight:600;
+    padding:12px 22px; border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:transparent; color:var(--ink-0);
+    transition:transform .3s var(--ease), background .25s, border-color .25s, color .25s;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-1px); border-color:var(--ink-0); }
+  .btn.primary{
+    background:var(--accent); border-color:var(--accent); color:#09090b;
+  }
+  .btn.primary:hover{ background:#f0b85e; border-color:#f0b85e; }
+  .btn.sm{ padding:9px 16px; font-size:12.5px; }
+  .btn.ghost{ border-color:var(--line); color:var(--ink-1); }
+  .btn.ghost:hover{ color:var(--ink-0); border-color:var(--line-strong); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:clamp(60px, 9vw, 122px) 0 clamp(56px, 7vw, 96px);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.35fr) minmax(0, .82fr);
+    gap:clamp(36px, 5vw, 72px);
+    align-items:end;
+  }
+  .hero h1{
+    margin:18px 0 22px;
+    font-size:clamp(46px, 6.8vw, 92px);
+    font-weight:700;
+    line-height:.95;
+    letter-spacing:-.04em;
+    color:var(--ink-0);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .hero-sub{
+    font-size:clamp(16px, 1.7vw, 19px);
+    color:var(--ink-1);
+    max-width:540px;
+    margin:0 0 32px;
+    line-height:1.58;
+  }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .hero-meta{
+    margin-top:26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--ink-2);
+    display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
+  }
+
+  /* Proof panel */
+  .proof-panel{
+    background:linear-gradient(180deg, var(--bg-1), rgba(16,17,20,.65));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px;
+  }
+  .proof-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding-bottom:16px; border-bottom:1px solid var(--line);
+    margin-bottom:20px;
+  }
+  .proof-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px 18px;
+  }
+  .proof-stat b{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(26px, 2.8vw, 34px);
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    color:var(--ink-0);
+  }
+  .proof-stat b.accent{ color:var(--accent); }
+  .proof-stat b.ok{ color:var(--ok); }
+  .proof-stat span{
+    display:block; margin-top:4px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .proof-foot{
+    margin-top:22px; padding-top:16px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-1);
+  }
+  .proof-foot a{ text-decoration:none; color:var(--ok); display:inline-flex; align-items:center; gap:5px; }
+
+  /* Hero stagger (h1 remains visible immediately) */
+  .hero-stagger{
+    opacity:0; transform:translateY(14px);
+    animation:heroUp .65s var(--ease) forwards;
+    animation-delay:var(--d, .08s);
+  }
+  @keyframes heroUp{ to{ opacity:1; transform:translateY(0); } }
+
+  @media (max-width:940px){
+    .hero-grid{ grid-template-columns:1fr; align-items:start; }
+    .proof-panel{ max-width:520px; }
+  }
+
+  /* ---------- Principle Ticker ---------- */
+  .ticker{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    padding:16px 0;
+    background:rgba(16,17,20,.45);
+  }
+  .ticker-track{
+    display:flex; width:max-content;
+    animation:marquee 32s linear infinite;
+  }
+  .ticker:hover .ticker-track{ animation-play-state:paused; }
+  .ticker-group{
+    display:flex; align-items:center; gap:36px; padding-right:36px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-1);
+    white-space:nowrap;
+  }
+  .ticker-group i{
+    font-style:normal; color:var(--accent); font-size:10px;
+  }
+  @keyframes marquee{ to{ transform:translateX(-50%); } }
+
+  /* ---------- Section Shell ---------- */
+  section.block{
+    padding:clamp(72px, 9vw, 128px) 0;
+    scroll-margin-top:var(--nav-h);
+    border-bottom:1px solid var(--line);
+  }
+  .section-head{
+    display:grid;
+    grid-template-columns:minmax(0, .72fr) minmax(0, 1.28fr) minmax(0, .82fr);
+    gap:24px 36px;
+    align-items:end;
+    margin-bottom:clamp(44px, 6vw, 76px);
+  }
+  .section-head.compact{
+    grid-template-columns:minmax(0, 1.3fr) minmax(0, .7fr);
+    margin-bottom:clamp(32px, 4vw, 52px);
+  }
+  .section-head h2{
+    margin:0;
+    font-size:clamp(32px, 4.4vw, 56px);
+    font-weight:700;
+    line-height:1.02;
+    letter-spacing:-.035em;
+  }
+  .section-head p{
+    margin:0; font-size:15px; color:var(--ink-1); line-height:1.6;
+  }
+  @media (max-width:960px){
+    .section-head, .section-head.compact{ grid-template-columns:1fr; gap:14px; }
+  }
+
+  /* Scroll reveal */
+  .reveal{
+    opacity:0; transform:translateY(18px);
+    transition:opacity .65s var(--ease), transform .65s var(--ease);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Featured Work (Alternating Splits) ---------- */
+  .showcase{
+    display:grid;
+    grid-template-columns:minmax(0, 1.18fr) minmax(0, .92fr);
+    gap:clamp(28px, 4.5vw, 64px);
+    align-items:center;
+    padding:clamp(40px, 5vw, 68px) 0;
+    border-top:1px solid var(--line);
+  }
+  .showcase:last-child{ padding-bottom:0; }
+  .showcase.flip{ grid-template-columns:minmax(0, .92fr) minmax(0, 1.18fr); }
+  .showcase.flip .sc-media{ order:2; }
+  .showcase.flip .sc-copy{ order:1; }
+
+  .sc-media{ display:flex; flex-direction:column; gap:10px; min-width:0; max-width:100%; }
+  .media-tabs{
+    display:inline-flex; align-self:flex-start;
+    padding:3px; border-radius:999px;
+    background:var(--bg-1); border:1px solid var(--line);
+    gap:2px;
+  }
+  .media-tab{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; color:var(--ink-2);
+    transition:background .25s ease, color .25s ease;
+  }
+  .media-tab:hover{ color:var(--ink-0); }
+  .media-tab[aria-selected="true"]{
+    background:var(--bg-2); color:var(--accent);
+    box-shadow:0 0 0 1px var(--line-strong) inset;
+  }
+
+  /* ---------- Interactive Carousel & Browser Bezel ---------- */
+  .carousel{
+    width:100%; max-width:100%; min-width:0;
+    border-radius:14px; overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--bg-1);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    transition:border-color .3s ease;
+  }
+  .carousel:hover{ border-color:var(--line-strong); }
+  .bezel-bar{
+    display:flex; align-items:center; gap:6px;
+    padding:9px 14px;
+    background:#13151a;
+    border-bottom:1px solid var(--line);
+  }
+  .bezel-dot{ width:7px; height:7px; border-radius:50%; background:#2e3138; }
+  .bezel-url{
+    margin-left:auto;
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px;
+    letter-spacing:.03em; color:var(--ink-2);
+  }
+  .car-stage{
+    position:relative; overflow:hidden; background:#0b0d10;
+    aspect-ratio:16 / 10; cursor:zoom-in;
+  }
+  .car-slide{
+    position:absolute; inset:0; margin:0;
+    opacity:0; pointer-events:none;
+    transition:opacity .32s var(--ease);
+  }
+  .car-slide.active{ opacity:1; pointer-events:auto; }
+  .car-slide img{
+    width:100%; height:100%; object-fit:cover; object-position:top center;
+    display:block; transition:transform .55s var(--ease), filter .3s ease;
+  }
+  .carousel.light-ui .car-slide img{ filter:brightness(.93) contrast(1.02); }
+  .carousel.light-ui:hover .car-slide img{ filter:brightness(.98) contrast(1.01); }
+  .car-stage:hover .car-slide.active img{ transform:scale(1.015); }
+  .car-controls{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:9px 12px; min-width:0;
+    background:#101217;
+    border-top:1px solid var(--line);
+  }
+  .car-info{
+    flex:1 1 auto;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-1);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    min-width:0;
+  }
+  .car-info b{ color:var(--accent); font-weight:600; margin-right:6px; }
+  .car-nav{
+    display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+  }
+  .car-btn{
+    width:26px; height:26px; border-radius:6px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-2); color:var(--ink-0);
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; padding:0;
+    font-family:'IBM Plex Mono', monospace; font-size:14px; line-height:1;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .car-btn:hover{ border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+  .car-btn.play{ font-size:9px; }
+  .car-dots{ display:inline-flex; align-items:center; gap:5px; padding:0 4px; }
+  .car-dot{
+    width:6px; height:6px; border-radius:999px; border:none; padding:0;
+    background:rgba(255,255,255,.2); cursor:pointer;
+    transition:width .25s var(--ease), background .2s;
+  }
+  .car-dot.active{ width:16px; background:var(--accent); }
+
+  .lightbox-nav{
+    position:fixed; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid var(--line-strong); background:rgba(16,17,20,.88);
+    color:var(--ink-0); cursor:pointer;
+    font-size:22px; line-height:1;
+    display:none; align-items:center; justify-content:center;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .lightbox.has-nav .lightbox-nav{ display:flex; }
+  .lightbox-nav:hover{ border-color:var(--accent); color:var(--accent); background:rgba(22,24,29,.96); }
+  .lightbox-nav.prev{ left:20px; }
+  .lightbox-nav.next{ right:20px; }
+  @media (max-width:640px){
+    .car-controls{ flex-wrap:wrap; gap:8px; }
+    .car-info{ flex:1 1 100%; }
+    .car-nav{ width:100%; justify-content:space-between; }
+    .car-dots{ display:inline-flex; }
+    .lightbox-nav{ width:36px; height:36px; font-size:18px; }
+    .lightbox-nav.prev{ left:8px; }
+    .lightbox-nav.next{ right:8px; }
+  }
+
+  .media-frame{
+    position:relative;
+    border-radius:14px; overflow:hidden;
+    border:1px solid var(--line);
+    background:#0b0d10;
+    cursor:zoom-in;
+    transition:border-color .3s ease;
+  }
+  .media-frame:hover{ border-color:var(--line-strong); }
+  .media-frame img{
+    width:100%; height:auto; display:block;
+    transition:transform .55s var(--ease);
+  }
+  .media-frame:hover img{ transform:scale(1.018); }
+  .media-panel{ display:none; }
+  .media-panel.active{ display:block; animation:fadeSwap .35s var(--ease); }
+  @keyframes fadeSwap{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:translateY(0); } }
+  .media-cap{
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-2);
+    padding:2px 2px 0;
+  }
+
+  .sc-top{
+    display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px;
+    margin-bottom:14px;
+  }
+  .sc-idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-2); letter-spacing:.12em;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    padding:4px 10px; border-radius:999px;
+    border:1px solid var(--line-strong); color:var(--ink-1);
+  }
+  .badge.ok{ color:var(--ok); border-color:rgba(79,209,197,.35); background:var(--ok-dim); }
+  .badge.accent{ color:var(--accent); border-color:rgba(229,169,76,.35); background:var(--accent-dim); }
+
+  .sc-copy h3{
+    margin:0 0 12px;
+    font-size:clamp(28px, 3.2vw, 40px);
+    font-weight:700; letter-spacing:-.03em; line-height:1.06;
+  }
+  .sc-q{
+    margin:0 0 14px;
+    font-size:15px; font-style:italic; color:var(--accent);
     line-height:1.5;
   }
-  .mono{ font-family:'IBM Plex Mono', monospace; }
-  a{ color:inherit; }
-  ::selection{ background:var(--c-system); color:#04140f; }
-
-  #grain{ position:fixed; inset:0; z-index:5; pointer-events:none; opacity:.03; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-  /* ---------- nav ---------- */
-  nav.topnav{
-    position:sticky; top:0; z-index:40; height:60px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-    padding:0 clamp(20px,4vw,48px);
-    background:rgba(7,8,10,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);
+  .sc-desc{
+    margin:0 0 22px; font-size:14.5px; color:var(--ink-1); line-height:1.68;
   }
-  .brand{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.02em; color:var(--ink-0); }
-  .brand .dim{ color:var(--ink-2); }
-  .navlinks{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
-  .navlinks a{ text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); transition:color .3s; }
-  .navlinks a.active, .navlinks a:hover{ color:var(--c-system); }
-  .status{ display:flex; align-items:center; gap:7px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.12em; color:var(--ink-2); text-transform:uppercase; }
-  .status .led{ width:5px; height:5px; border-radius:50%; background:var(--c-system); box-shadow:0 0 6px 1px var(--c-system); animation:pulse 1.8s ease-in-out infinite; }
-  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
-  @media (max-width:760px){ .navlinks{ display:none; } }
-
-  /* ---------- section shell ---------- */
-  .section{ max-width:var(--maxw); margin:0 auto; padding:110px 24px; scroll-margin-top:70px; }
-  .section.tight{ padding-top:70px; }
-  .tag{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em; color:var(--term); margin-bottom:16px; }
-  h2.stitle{ font-size:clamp(22px,3vw,30px); margin:0 0 8px; font-weight:600; }
-  .subcap{ color:var(--ink-1); font-size:14px; margin-bottom:48px; max-width:560px; }
-
-  /* ---------- hero ---------- */
-  .termshell{ margin-bottom:8px; }
-  .tline{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-1); }
-  .prompt-sym{ color:var(--term); margin-right:6px; }
-  .toutput{ transition:opacity .35s var(--ease), transform .35s var(--ease); }
-  .toutput.js-pending{ opacity:0; transform:translateY(6px); }
-  .toutput.show{ opacity:1; transform:translateY(0); }
-  .name-output{ margin:10px 0 20px; }
-  .displayname{ display:block; margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(36px,5.6vw,54px); line-height:1.05; color:var(--ink-0); letter-spacing:-.01em; }
-  .role{ display:block; font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--c-input); margin-top:8px; }
-  #line2{ transition:opacity .25s var(--ease); }
-  #line2.js-pending{ opacity:0; }
-  #line2.show{ opacity:1; }
-  #cur1, #cur2{ opacity:0; }
-  #cur1.show, #cur2.show{ opacity:1; }
-  .mission{ font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2.7vw,25px); font-weight:500; line-height:1.42; color:var(--ink-0); max-width:640px; margin:10px 0 30px; transition:opacity .35s var(--ease), transform .35s var(--ease); }
-  .mission.js-pending{ opacity:0; transform:translateY(6px); }
-  .mission.show{ opacity:1; transform:translateY(0); }
-  @media (prefers-reduced-motion: reduce){ .toutput, .mission, #line2{ transition:none; } }
-  :focus-visible{ outline:2px solid var(--term); outline-offset:3px; border-radius:4px; }
-  .hero{ padding-top:90px; padding-bottom:100px; }
-  .meta-row{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-2); margin-bottom:6px; }
-  .links{ display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
-  .pill{
-    display:inline-block;
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
-    text-decoration:none; padding:10px 18px; border-radius:999px; color:var(--ink-0);
-    background:var(--bg-2); border:1px solid var(--line);
-    box-shadow:0 1px 0 rgba(255,255,255,.05) inset;
-    transition:transform .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease);
+  .sc-metrics{
+    display:flex; flex-wrap:wrap; gap:18px 26px;
+    padding:16px 0; margin-bottom:20px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
-  .pill:hover{ transform:translateY(-2px); border-color:var(--c-system); color:var(--c-system); }
-  .pill.sm{ padding:7px 14px; font-size:9.5px; }
-  .stat-row{ display:flex; gap:40px; margin-top:56px; flex-wrap:wrap; }
-  .stat b{ display:block; font-family:'IBM Plex Mono',monospace; font-size:28px; color:var(--c-input); text-shadow:0 0 16px rgba(224,163,68,.35); }
-  .stat span{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
-  .domain-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
-  .dchip{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.1em; padding:4px 10px; border:1px solid var(--line); border-radius:5px; color:var(--ink-2); }
+  .sc-metrics div b{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px; color:var(--ink-0); font-weight:600;
+  }
+  .sc-metrics div span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; color:var(--ink-2); letter-spacing:.08em; text-transform:uppercase;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; color:var(--ink-1);
+    padding:5px 10px; border-radius:6px;
+    background:var(--bg-1); border:1px solid var(--line);
+  }
+  .sc-links{ display:flex; flex-wrap:wrap; gap:10px; }
 
-  /* ---------- cards (restrained double-bezel, no gloss) ---------- */
-  .card{
+  @media (max-width:940px){
+    .showcase, .showcase.flip{ grid-template-columns:1fr; }
+    .showcase.flip .sc-media{ order:1; }
+    .showcase.flip .sc-copy{ order:2; }
+  }
+
+  /* ---------- Compact Index Grid (More Systems + Side Builds) ---------- */
+  .index-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .index-card{
     position:relative;
-    background:linear-gradient(165deg, var(--bg-2), var(--bg-1));
-    border:1px solid var(--line); border-radius:16px; padding:30px;
-    box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 44px rgba(0,0,0,.35);
-    transition:transform .45s var(--ease), border-color .45s var(--ease);
+    padding:28px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:transparent;
+    display:flex; flex-direction:column; gap:10px;
+    transition:background .25s ease;
   }
-  .card:hover{ transform:translateY(-3px); border-color:rgba(255,255,255,.14); }
-
-  .grid4{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-  @media (max-width:640px){ .grid4{ grid-template-columns:1fr; } }
-  .method-card .idx{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--c-method); letter-spacing:.15em; margin-bottom:10px; }
-  .method-card h3{ font-size:16px; margin:0 0 8px; }
-  .method-card p{ font-size:13px; color:var(--ink-1); margin:0; line-height:1.6; }
-
-  /* ---------- architecture (contained schematic) ---------- */
-  .schem-frame{
-    border-radius:22px; padding:2px;
-    background:linear-gradient(160deg, #2c3036, #0a0b0d);
-    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px rgba(0,0,0,.5);
+  .index-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:1.5px;
+    background:var(--accent); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s var(--ease);
   }
-  .schem-frame .rivet{ position:absolute; width:5px; height:5px; border-radius:50%; background:#000; box-shadow:0 1px 0 rgba(255,255,255,.12); z-index:3; }
-  .schem-titlebar{ display:flex; align-items:center; gap:6px; padding:10px 24px; border-bottom:1px solid rgba(255,255,255,.06); }
-  .schem-titlebar .td{ width:6px; height:6px; border-radius:50%; background:#33383e; }
-  .schem-titlebar .path{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.04em; color:var(--ink-2); }
-  .schem-inner{ background:#060708; border-radius:20px; overflow:hidden; }
-  .schem-viewport{
-    position:relative; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
-    height:490px; scrollbar-width:thin; scrollbar-color:#2b2f34 #060708; cursor:grab;
+  .index-card:hover{ background:var(--bg-1); }
+  .index-card:hover::before{ transform:scaleX(1); }
+  .index-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
   }
-  .schem-viewport.dragging{ cursor:grabbing; }
-  .schem-viewport::-webkit-scrollbar{ height:6px; }
-  .schem-viewport::-webkit-scrollbar-track{ background:#060708; }
-  .schem-viewport::-webkit-scrollbar-thumb{ background:#2b2f34; border-radius:3px; }
-  .schem-viewport::-webkit-scrollbar-thumb:hover{ background:#3f454d; }
-  .schem-track{ position:relative; display:flex; align-items:center; height:100%; padding:24px 44px; gap:clamp(54px,6.8vw,112px); width:max-content; min-width:100%; justify-content:space-between; user-select:none; -webkit-user-select:none; }
-  #schem-wires{ position:absolute; top:0; left:0; pointer-events:none; z-index:1; overflow:visible; }
-  #schem-wires path{ stroke:rgba(255,255,255,.10); stroke-width:1; fill:none; transition:stroke .4s ease, stroke-width .4s ease; }
-  #schem-wires path.lit{ stroke-width:1.5; stroke:var(--lit,#fff); filter:drop-shadow(0 0 3px var(--lit,#fff)); stroke-dasharray:3 8; animation:travel 2s linear infinite; }
-  @keyframes travel{ to{ stroke-dashoffset:-110; } }
-  .schem-col{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
-  .schem-node{ display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; }
-  .schem-dot{
-    border-radius:50%; border:1.4px solid var(--nc); background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--nc) 22%, transparent), transparent 72%);
-    box-shadow:0 0 0 1px rgba(0,0,0,.4) inset, 0 0 10px color-mix(in srgb, var(--nc) 30%, transparent);
-    transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  .index-card h4{
+    margin:0; font-size:19px; font-weight:600; letter-spacing:-.02em;
   }
-  .schem-node:hover .schem-dot, .schem-node:focus-visible .schem-dot{ transform:scale(1.12); box-shadow:0 0 0 1px rgba(0,0,0,.4) inset, 0 0 18px color-mix(in srgb, var(--nc) 60%, transparent); }
-  .schem-dot.lg{ width:50px; height:50px; } .schem-dot.md{ width:38px; height:38px; } .schem-dot.sm{ width:30px; height:30px; }
-  .schem-node .lbl{ font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.05em; color:var(--ink-2); text-align:center; max-width:86px; }
-  .schem-node:hover .lbl, .schem-node:focus-visible .lbl{ color:var(--ink-0); }
-  .schem-hint{ text-align:center; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; color:var(--ink-2); text-transform:uppercase; margin-top:14px; }
+  .index-card h4 a{ text-decoration:none; transition:color .2s; }
+  .index-card h4 a:hover{ color:var(--accent); }
+  .index-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2);
+  }
+  .index-card p{
+    margin:0; font-size:13.8px; color:var(--ink-1); line-height:1.62;
+  }
+  .index-foot{
+    margin-top:auto; padding-top:12px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-2);
+  }
+  .index-foot a{ text-decoration:none; color:var(--ok); }
+  .index-foot a:hover{ color:var(--accent); }
+  @media (max-width:760px){ .index-grid{ grid-template-columns:1fr; } }
 
-  /* ---------- systems ---------- */
-  .proj{ margin-bottom:24px; scroll-margin-top:76px; }
-  .proj-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
-  .proj-head h3{ font-size:19px; margin:0; }
-  .proj .flag{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--c-system); letter-spacing:.1em; text-transform:uppercase; }
-  .proj .sub{ color:var(--ink-1); font-size:13px; margin:0 0 6px; }
-  .proj .ctx{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-2); margin-bottom:14px; }
-  .proj .qline{ font-size:13px; color:var(--c-input); font-style:italic; margin:0 0 14px; opacity:.92; }
-  .proj p.desc{ font-size:13.5px; color:#cfd3d7; line-height:1.7; margin:0 0 16px; }
-  .proj-media{ margin:0 0 18px; display:grid; gap:12px; grid-template-columns:1fr; }
-  .proj-media.two{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  @media (max-width:640px){ .proj-media.two{ grid-template-columns:1fr; } }
-  .proj-media figure{ margin:0; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#090b0e; cursor:zoom-in; transition:border-color .25s ease; }
-  .proj-media figure:hover{ border-color:rgba(79,209,197,.45); }
-  .proj-media img{ display:block; width:100%; flex:1; height:auto; max-height:360px; object-fit:cover; object-position:top center; }
-  .proj-media figure.chart img, .proj-media figure.gif img{ object-fit:contain; max-height:none; background:#0b0d10; }
-  .proj-media figcaption{ padding:7px 11px; margin-top:auto; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-2); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
-  .lightbox{ position:fixed; inset:0; z-index:90; background:rgba(4,5,7,.9); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
-  .lightbox.open{ display:flex; }
-  .lightbox-inner{ max-width:1180px; width:100%; display:flex; flex-direction:column; gap:10px; }
-  .lightbox img{ width:100%; max-height:82vh; object-fit:contain; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:#0b0d10; }
-  .lightbox-cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-1); display:flex; justify-content:space-between; gap:12px; }
-  .proj-foot{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  .proj-links{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chip{ font-family:'IBM Plex Mono',monospace; font-size:10px; padding:5px 10px; border-radius:6px; background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--ink-1); }
-  .proj-stat{ font-family:'IBM Plex Mono',monospace; white-space:nowrap; }
-  .proj-stat b{ color:var(--c-system); font-size:16px; } .proj-stat span{ font-size:9px; color:var(--ink-2); letter-spacing:.08em; text-transform:uppercase; margin-left:5px; }
-  .mini-bench{ width:100%; border-collapse:collapse; margin:0 0 18px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-1); }
-  .mini-bench th, .mini-bench td{ text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
-  .mini-bench th{ font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); font-weight:500; }
-  .mini-bench td b{ color:var(--c-output); font-weight:600; }
-  .mini-bench tr:last-child td{ border-bottom:none; }
-  @media (max-width:640px){ .schem-frame .rivet{ display:none; } .mini-bench{ font-size:10px; } .mini-bench th, .mini-bench td{ padding:6px 6px; } }
+  /* ---------- Approach (Sticky + Smooth Grid Accordion) ---------- */
+  .split-editorial{
+    display:grid;
+    grid-template-columns:minmax(0, .75fr) minmax(0, 1.25fr);
+    gap:clamp(32px, 5vw, 72px);
+    align-items:start;
+  }
+  .sticky-col{ position:sticky; top:calc(var(--nav-h) + 36px); }
+  .sticky-col h2{
+    margin:14px 0 16px;
+    font-size:clamp(30px, 4vw, 48px);
+    font-weight:700; line-height:1.04; letter-spacing:-.035em;
+  }
+  .sticky-col p{ margin:0; font-size:15px; color:var(--ink-1); line-height:1.65; max-width:380px; }
 
-  /* ---------- capabilities ---------- */
-  .cap-group{ margin-bottom:22px; }
-  .cap-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-2); margin-bottom:10px; }
-  .cap-group.muted .cap-label{ color:#6e747b; }
-  .cap-group.muted .chip{ opacity:.5; }
+  .accordion{ border-top:1px solid var(--line); }
+  .acc-item{ border-bottom:1px solid var(--line); }
+  .acc-trigger{
+    width:100%; background:none; border:none; padding:24px 0; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    text-align:left;
+  }
+  .acc-left{ display:flex; align-items:baseline; gap:18px; }
+  .acc-num{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--accent); letter-spacing:.1em;
+  }
+  .acc-title{
+    font-size:clamp(19px, 2.2vw, 24px); font-weight:600; letter-spacing:-.02em; color:var(--ink-0);
+    transition:color .2s;
+  }
+  .acc-trigger:hover .acc-title{ color:var(--accent); }
+  .acc-icon{
+    font-family:'IBM Plex Mono', monospace; font-size:18px; color:var(--ink-2);
+    transition:transform .3s var(--ease), color .2s;
+    flex-shrink:0;
+  }
+  .acc-item.open .acc-icon{ transform:rotate(45deg); color:var(--accent); }
+  .acc-panel{
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .38s var(--ease);
+  }
+  .acc-item.open .acc-panel{ grid-template-rows:1fr; }
+  .acc-inner{ overflow:hidden; }
+  .acc-body{
+    padding:0 0 26px 40px;
+    font-size:14.5px; color:var(--ink-1); line-height:1.68; max-width:600px;
+  }
+  .acc-body .tags{ margin:14px 0 0; }
+  @media (max-width:900px){
+    .split-editorial{ grid-template-columns:1fr; }
+    .sticky-col{ position:static; }
+    .acc-body{ padding-left:0; }
+  }
 
-  /* ---------- side builds (lighter tier, no card chrome) ---------- */
-  .side-list{ border-top:1px solid var(--line); }
-  .side-item{ padding:22px 0; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:7px; }
-  .side-item .row1{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  .side-item h4{ margin:0; font-size:15.5px; font-weight:600; }
-  .side-item h4 a{ text-decoration:none; border-bottom:1px solid rgba(79,209,197,.35); transition:color .25s, border-color .25s; }
-  .side-item h4 a:hover{ color:var(--c-system); border-color:var(--c-system); }
-  .side-status{ font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:5px; border:1px solid var(--line); color:var(--ink-2); white-space:nowrap; }
-  .side-item .oneliner{ font-size:13px; color:var(--ink-1); margin:0; line-height:1.55; max-width:680px; }
-  .side-item .workflow{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-2); }
-  .side-item .workflow b{ color:var(--term); font-weight:500; }
-  .side-item .stack{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-2); }
+  /* ---------- Journey Timeline ---------- */
+  .timeline{ border-top:1px solid var(--line); }
+  .tl-item{
+    display:grid;
+    grid-template-columns:170px minmax(0, 1fr);
+    gap:12px 32px;
+    padding:28px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--ink-2); letter-spacing:.05em; padding-top:6px; line-height:1.4;
+  }
+  .tl-body h3{ margin:0 0 4px; font-size:20px; font-weight:600; letter-spacing:-.02em; }
+  .tl-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--accent); letter-spacing:.05em; margin-bottom:10px;
+  }
+  .tl-body p{ margin:0; font-size:14px; color:var(--ink-1); line-height:1.65; max-width:680px; }
+  .tl-links{ margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 
-  /* ---------- credentials ---------- */
-  .cred-card{ margin-bottom:16px; }
-  .cred-card .name{ font-size:16px; font-weight:600; margin-bottom:4px; }
-  .cred-card .issuer{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-2); margin-bottom:14px; }
-  details{ margin-top:6px; }
-  summary{ cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--c-system); list-style:none; }
-  summary::-webkit-details-marker{ display:none; }
-  summary:before{ content:'+ '; }
-  details[open] summary:before{ content:'− '; }
-  details ol{ margin:14px 0 0; padding-left:18px; font-size:12.5px; color:var(--ink-1); line-height:1.9; }
+  details.courses{ margin-top:14px; }
+  details.courses summary{
+    cursor:pointer; list-style:none;
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--ok);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  details.courses summary::-webkit-details-marker{ display:none; }
+  details.courses summary::before{ content:'+'; font-size:14px; }
+  details.courses[open] summary::before{ content:'−'; }
+  details.courses ol{
+    margin:14px 0 0; padding-left:20px;
+    columns:2; column-gap:32px;
+    font-size:13px; color:var(--ink-1); line-height:1.9;
+  }
+  @media (max-width:720px){
+    .tl-item{ grid-template-columns:1fr; }
+    details.courses ol{ columns:1; }
+  }
 
-  /* ---------- outro ---------- */
-  .outro{ text-align:center; }
-  .outro h2{ font-size:clamp(22px,3.4vw,32px); max-width:600px; margin:0 auto 18px; }
-  .outro p{ color:var(--ink-1); font-size:13.5px; margin-bottom:26px; }
-  .outro .links{ justify-content:center; }
-  footer{ text-align:center; padding:40px 24px 70px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-2); letter-spacing:.05em; }
+  /* ---------- Capabilities Split ---------- */
+  .cap-split{
+    display:grid;
+    grid-template-columns:minmax(0, 1.35fr) minmax(0, .65fr);
+    gap:24px;
+  }
+  .cap-box{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px;
+  }
+  .cap-box.muted{ background:rgba(16,17,20,.5); }
+  .cap-box h3{ margin:10px 0 22px; font-size:20px; font-weight:600; letter-spacing:-.02em; }
+  .cap-group{ margin-bottom:20px; }
+  .cap-group:last-child{ margin-bottom:0; }
+  .cap-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-2); margin-bottom:9px;
+  }
+  .cap-box.muted .tag{ opacity:.7; }
+  @media (max-width:900px){ .cap-split{ grid-template-columns:1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr);
+    gap:clamp(36px, 5vw, 72px);
+    align-items:start;
+  }
+  .contact-left h2{
+    margin:14px 0 18px;
+    font-size:clamp(38px, 5.5vw, 72px);
+    font-weight:700; line-height:.98; letter-spacing:-.04em;
+  }
+  .contact-left h2 span{ color:var(--accent); }
+  .contact-left p{ margin:0 0 28px; font-size:15.5px; color:var(--ink-1); max-width:480px; line-height:1.62; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:10px; }
+
+  .starter-card{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px;
+  }
+  .starter-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:28px 0 42px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-2);
+  }
+  .foot-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(5,5,7,.92);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+    cursor:zoom-out;
+  }
+  .lightbox.open{ opacity:1; pointer-events:auto; }
+  .lightbox-inner{
+    max-width:1180px; width:100%;
+    display:flex; flex-direction:column; gap:10px;
+    transform:scale(.96);
+    transition:transform .3s var(--ease);
+  }
+  .lightbox.open .lightbox-inner{ transform:scale(1); }
+  .lightbox img{
+    width:100%; max-height:82vh; object-fit:contain;
+    border-radius:10px; border:1px solid var(--line-strong);
+    background:#0b0d10;
+  }
+  .lightbox-cap{
+    display:flex; justify-content:space-between; gap:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-1);
+  }
+
+  /* ---------- Reduced Motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .dot-live, .ticker-track, .hero-stagger{ animation:none !important; opacity:1 !important; transform:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .flow-line{ stroke-dashoffset:0 !important; transition:none !important; }
+    .acc-panel, .media-frame img, .btn, .lightbox, .lightbox-inner, .mobile-drawer{ transition:none !important; }
+  }
 </style>
 </head>
 <body>
-<div id="grain"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 
-<nav class="topnav">
-  <div class="brand">devvrat<span class="dim">@</span>yadav<span class="dim">:~$</span> <span class="cursor" style="height:10px;"></span></div>
-  <ul class="navlinks">
-    <li><a href="#method">Method</a></li>
-    <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#systems">Systems</a></li>
-    <li><a href="#side-builds">Side Builds</a></li>
-    <li><a href="#capabilities">Capabilities</a></li>
-    <li><a href="#credentials">Credentials</a></li>
-  </ul>
-  <div class="status"><span class="led"></span>open to work</div>
+<nav class="nn-spine" aria-label="Layer navigation">
+  <a class="nn-dot active" href="#top" data-layer="top" data-label="L0 · Input" aria-label="Jump to Input"></a>
+  <a class="nn-dot" href="#thinking" data-layer="thinking" data-label="L1 · How I Think" aria-label="Jump to How I Think"></a>
+  <a class="nn-dot" href="#work" data-layer="work" data-label="L2 · Featured Work" aria-label="Jump to Featured Work"></a>
+  <a class="nn-dot" href="#approach" data-layer="approach" data-label="L3 · Approach" aria-label="Jump to Approach"></a>
+  <a class="nn-dot" href="#journey" data-layer="journey" data-label="L4 · Journey" aria-label="Jump to Journey"></a>
+  <a class="nn-dot" href="#contact" data-layer="contact" data-label="L5 · Output" aria-label="Jump to Contact"></a>
 </nav>
 
-<section class="section hero" id="input">
-  <div class="termshell">
-    <div class="tline"><span class="prompt-sym">$</span> <span class="typed-cmd" id="type1"></span><span class="cursor" id="cur1"></span></div>
-    <div class="toutput name-output" id="out1">
-      <h1 class="displayname">Devvrat Yadav</h1>
-      <span class="role">AI Engineer</span>
+<header class="topnav">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="nav-inner">
+    <a class="brand" href="#top">DEVVRAT <span>YADAV</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#thinking">Thinking</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-resume" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume PDF <span class="arrow">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span></button>
     </div>
-    <div class="tline" id="line2"><span class="prompt-sym">$</span> <span class="typed-cmd" id="type2"></span><span class="cursor" id="cur2"></span></div>
-    <p class="mission" id="out2">Building deterministic, auditable RAG, agentic AI, and computer vision systems — the LLM extracts and explains, code decides.</p>
   </div>
-  <div class="meta-row">Hyderabad, India · Open to AI/ML Engineer &amp; AI Evaluation roles</div>
-  <div class="meta-row">B.Tech CSE (AI &amp; ML) · VNR VJIET · May 2021 – Jun 2025 · CGPA 8.3/10</div>
-  <div class="links">
-    <a class="pill" href="mailto:devy522003@gmail.com" id="emailPill" title="Open mail client and copy address">Email</a>
-    <a class="pill" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="pill" href="https://github.com/devy52" target="_blank" rel="noopener">GitHub</a>
-    <a class="pill" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener" id="resumePill">Resume (PDF) ↗</a>
-  </div>
-  <div class="stat-row">
-    <div class="stat"><b class="mono">07</b><span>Systems shipped</span></div>
-    <div class="stat"><b class="mono">420</b><span>KalibRAG tests (beta)</span></div>
-    <div class="stat"><b class="mono">10</b><span>IBM courses completed</span></div>
-  </div>
-  <div class="domain-tags"><span class="dchip mono">RAG</span><span class="dchip mono">RAG Eval</span><span class="dchip mono">Agentic AI</span><span class="dchip mono">FastAPI</span><span class="dchip mono">Computer Vision</span></div>
-</section>
+</header>
 
-<section class="section" id="method">
-  <div class="tag">$ cat how-i-work.md</div>
-  <h2 class="stitle">How I work</h2>
-  <p class="subcap">Four principles that hold across every system below.</p>
-  <div class="grid4">
-    <div class="card method-card"><div class="idx mono">M / 01</div><h3>Build &gt; Study</h3><p>I learn by building. A concept becomes a working end-to-end system, not a set of notes. Practice over theory, every time.</p></div>
-    <div class="card method-card"><div class="idx mono">M / 02</div><h3>Iterate</h3><p>Once something has my real interest, I don't stop until it's right. The hard part is the first step — after that I iterate like a ritual until it's actually solid.</p></div>
-    <div class="card method-card"><div class="idx mono">M / 03</div><h3>AI in the Loop</h3><p>I don't lean on one all-purpose AI. I split the work by role — ideation, documentation, building, auditing, final review — each handled by a different model, with me directing and owning every call.</p></div>
-    <div class="card method-card"><div class="idx mono">M / 04</div><h3>Rigor</h3><p>I care about catching edge cases, validating AI output, and keeping systems auditable instead of black-box.</p></div>
-  </div>
-</section>
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <a href="#thinking">Thinking</a>
+  <a href="#work">Work</a>
+  <a href="#approach">Approach</a>
+  <a href="#journey">Journey</a>
+  <a href="#stack">Stack</a>
+  <a href="#contact">Contact</a>
+  <a href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+</div>
 
-<section class="section architecture" id="architecture">
-  <div class="tag">$ map --connections</div>
-  <h2 class="stitle">How the pieces connect</h2>
-  <p class="subcap">A schematic of this page, mapped as a network. Drag or scroll sideways to explore; click a node to jump to that section.</p>
-  <div class="schem-frame" style="position:relative;">
-    <span class="rivet" style="top:8px;left:8px;"></span><span class="rivet" style="top:8px;right:8px;"></span>
-    <span class="rivet" style="bottom:8px;left:8px;"></span><span class="rivet" style="bottom:8px;right:8px;"></span>
-    <div class="schem-inner">
-      <div class="schem-titlebar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/architecture.map</span></div>
-    <div class="schem-viewport" id="schemViewport">
-      <div class="schem-track" id="schemTrack">
-        <svg id="schem-wires"></svg>
-        <div class="schem-col" data-layer="input">
-          <div class="schem-node" role="button" tabindex="0" data-target="#input" data-id="s-input"><div class="schem-dot lg" style="--nc:var(--c-input)"></div><div class="lbl mono">Input</div></div>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker"><span class="dot-live"></span>AI Engineer · Hyderabad, India</span>
+          <h1>LLMs extract.<br><em>Code decides.</em></h1>
+          <p class="hero-sub hero-stagger" style="--d:.08s;">I build deterministic, auditable RAG systems, evaluation harnesses, tool-calling agents, and FastAPI backends — designed to hold up under edge cases instead of hiding behind prompts.</p>
+          <div class="hero-ctas hero-stagger" style="--d:.16s;">
+            <a class="btn primary" href="#work">Explore the work <span class="arrow">↓</span></a>
+            <a class="btn" href="https://github.com/devy52" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+            <a class="btn ghost" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+          </div>
+          <div class="hero-meta hero-stagger" style="--d:.24s;">
+            <span>B.Tech CSE (AI &amp; ML) · VNR VJIET · 2025</span>
+            <span>·</span>
+            <span>CGPA 8.3/10</span>
+            <span>·</span>
+            <span>I think in branches. I build in currents.</span>
+          </div>
         </div>
-        <div class="schem-col" data-layer="method">
-          <div class="schem-node" role="button" tabindex="0" data-target="#method" data-id="s-m1"><div class="schem-dot md" style="--nc:var(--c-method)"></div><div class="lbl mono">Build&gt;Study</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#method" data-id="s-m2"><div class="schem-dot md" style="--nc:var(--c-method)"></div><div class="lbl mono">Iterate</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#method" data-id="s-m3"><div class="schem-dot md" style="--nc:var(--c-method)"></div><div class="lbl mono">AI in loop</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#method" data-id="s-m4"><div class="schem-dot md" style="--nc:var(--c-method)"></div><div class="lbl mono">Rigor</div></div>
+
+        <aside class="proof-panel hero-stagger" style="--d:.2s;" aria-label="Selected verified engineering metrics">
+          <div class="proof-head">
+            <span class="kicker muted">Snapshot / Dec 2026</span>
+            <span class="badge ok">Verified</span>
+          </div>
+          <div class="proof-grid">
+            <div class="proof-stat"><b data-count="7" data-pad="2">07</b><span>Systems shipped</span></div>
+            <div class="proof-stat"><b class="ok" data-count="420">420</b><span>KalibRAG tests</span></div>
+            <div class="proof-stat"><b class="accent" data-count="139">139</b><span>RepoSage CI tests</span></div>
+            <div class="proof-stat"><b data-count="0.920" data-decimals="3">0.920</b><span>JobShield precision</span></div>
+          </div>
+          <div class="proof-foot">
+            <span>Live deployment</span>
+            <a href="https://jobshield-nbd8.onrender.com/" target="_blank" rel="noopener">JobShield on Render <span class="arrow">↗</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Hybrid Retrieval</span><i>◆</i>
+        <span>Deterministic Scoring</span><i>◆</i>
+        <span>Retrieval-Time ACLs</span><i>◆</i>
+        <span>Claim-Proof Evals</span><i>◆</i>
+        <span>Refuse on Weak Evidence</span><i>◆</i>
+        <span>AST Citation Gates</span><i>◆</i>
+      </div>
+      <div class="ticker-group">
+        <span>Hybrid Retrieval</span><i>◆</i>
+        <span>Deterministic Scoring</span><i>◆</i>
+        <span>Retrieval-Time ACLs</span><i>◆</i>
+        <span>Claim-Proof Evals</span><i>◆</i>
+        <span>Refuse on Weak Evidence</span><i>◆</i>
+        <span>AST Citation Gates</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- L1: HOW I THINK (BRANCH -> CURRENT FLOW + WORKING STYLE) -->
+  <section class="block" id="thinking">
+    <div class="wrap">
+      <div class="section-head compact reveal">
+        <div>
+          <span class="kicker">L1 / How I Think</span>
+          <h2>Branches in. Currents out.</h2>
         </div>
-        <div class="schem-col" data-layer="systems">
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-reposage" data-id="s-reposage"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">RepoSage</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-jobshield" data-id="s-jobshield"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">JobShield</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-graphrag" data-id="s-graphrag"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">GraphRAG</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-kalibrag" data-id="s-kalibrag"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">KalibRAG</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-pdos" data-id="s-pdos"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">PDOS</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-tenantbook" data-id="s-tenantbook"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">TenantBook</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#proj-mctft" data-id="s-mctft"><div class="schem-dot sm" style="--nc:var(--c-system)"></div><div class="lbl mono">MC-TFT</div></div>
+        <p>Like a forward pass through a network — wide exploration first, converging into one clean, verifiable execution path.</p>
+      </div>
+
+      <div class="think-grid reveal">
+        <div class="think-diagram">
+          <svg viewBox="0 0 640 205" role="img" aria-label="Thought flow from one question into branching possibilities converging into one deterministic direction">
+            <g fill="none" stroke-linecap="round">
+              <!-- Input stem -->
+              <path class="flow-line" d="M 28 102 L 104 102" stroke="#e5a94c" stroke-width="2"/>
+              <!-- Branching fan (1 -> 5) -->
+              <path class="flow-line" d="M 104 102 C 180 102, 195 28, 290 28" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <path class="flow-line" d="M 104 102 C 180 102, 195 66, 290 66" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <path class="flow-line" d="M 104 102 C 190 102, 200 102, 290 102" stroke="#4fd1c5" stroke-width="2"/>
+              <path class="flow-line" d="M 104 102 C 180 102, 195 140, 290 140" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <path class="flow-line" d="M 104 102 C 180 102, 195 178, 290 178" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+              <!-- Converging funnel (5 -> 1) -->
+              <path class="flow-line" d="M 290 28 C 390 28, 410 102, 488 102" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+              <path class="flow-line" d="M 290 66 C 390 66, 410 102, 488 102" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+              <path class="flow-line" d="M 290 102 L 488 102" stroke="#4fd1c5" stroke-width="2"/>
+              <path class="flow-line" d="M 290 140 C 390 140, 410 102, 488 102" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+              <path class="flow-line" d="M 290 178 C 390 178, 410 102, 488 102" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+              <!-- Forward output -->
+              <path class="flow-line" d="M 488 102 L 606 102" stroke="#e5a94c" stroke-width="2" stroke-dasharray="6 5"/>
+            </g>
+            <!-- Nodes -->
+            <circle cx="104" cy="102" r="6" fill="#e5a94c"/>
+            <circle cx="290" cy="28" r="4" fill="#16181d" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+            <circle cx="290" cy="66" r="4" fill="#16181d" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+            <circle cx="290" cy="102" r="6.5" fill="#4fd1c5"/>
+            <circle cx="290" cy="140" r="4" fill="#16181d" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+            <circle cx="290" cy="178" r="4" fill="#16181d" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+            <circle cx="488" cy="102" r="7" fill="#e5a94c"/>
+            <!-- Labels -->
+            <g font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5" paint-order="stroke" stroke="#101114" stroke-width="5" stroke-linejoin="round">
+              <text x="28" y="88" fill="#e5a94c">INPUT</text>
+              <text x="28" y="122" fill="#71717a">one question</text>
+              <text x="304" y="32" fill="#71717a">park it for later</text>
+              <text x="304" y="70" fill="#71717a">another possibility</text>
+              <text x="304" y="106" fill="#4fd1c5" font-weight="600">worth building</text>
+              <text x="304" y="144" fill="#71717a">does this exist?</text>
+              <text x="304" y="182" fill="#71717a">edge cases</text>
+              <text x="504" y="90" fill="#e5a94c">SHIP</text>
+              <text x="504" y="122" fill="#a3a3ab">one direction</text>
+            </g>
+          </svg>
+          <div class="think-loop">
+            <span>LOOP:</span>
+            <b>think</b> → <b>prototype</b> → <b>test</b> → <b>observe</b> → <b>modify</b> → <span>repeat</span>
+          </div>
         </div>
-        <div class="schem-col" data-layer="output">
-          <div class="schem-node" role="button" tabindex="0" data-target="#side-builds" data-id="s-side"><div class="schem-dot md" style="--nc:var(--c-output)"></div><div class="lbl mono">Side Builds</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#capabilities" data-id="s-cap"><div class="schem-dot md" style="--nc:var(--c-output)"></div><div class="lbl mono">Capabilities</div></div>
-          <div class="schem-node" role="button" tabindex="0" data-target="#credentials" data-id="s-cred"><div class="schem-dot md" style="--nc:var(--c-output)"></div><div class="lbl mono">Credentials</div></div>
+
+        <div>
+          <p class="think-quote">“My mind rarely follows a single straight line. One question opens several possibilities — the real craft is catching the one worth shipping.”</p>
+          <p class="think-sub">I learn by building working systems instead of collecting notes, and I deliberately keep the boundary honest: what I architected and verified, what AI helped scaffold, and what is still in beta.</p>
         </div>
-        <div class="schem-col" data-layer="outro">
-          <div class="schem-node" role="button" tabindex="0" data-target="#outro" data-id="s-outro"><div class="schem-dot lg" style="--nc:var(--c-input)"></div><div class="lbl mono">Outro</div></div>
+      </div>
+
+      <div class="traits-grid reveal">
+        <div class="trait">
+          <span class="idx">T / 01</span>
+          <h4>Deep Focus</h4>
+          <p>When a problem genuinely catches my interest, I stay inside it until I understand how every layer behaves.</p>
+        </div>
+        <div class="trait">
+          <span class="idx">T / 02</span>
+          <h4>Persistence</h4>
+          <p>Once committed, I keep iterating through edge cases and failures until the result holds up to scrutiny.</p>
+        </div>
+        <div class="trait">
+          <span class="idx">T / 03</span>
+          <h4>Shipping Judgment</h4>
+          <p>My instinct is to keep refining forever — I’m actively practicing knowing when to stop, ship, and learn from real feedback.</p>
+        </div>
+        <div class="trait">
+          <span class="idx">T / 04</span>
+          <h4>Beyond Code</h4>
+          <p>Singing is how I reset — raw expression without needing perfection. Building is where I turn curiosity into something concrete.</p>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">L2 / Featured Work</span>
+        <h2>Four systems.<br>Verifiable proof.</h2>
+        <p>Ordered by what matters most: open-source evaluation, live deployment, security-hardened RAG, and multi-hop graph retrieval.</p>
+      </div>
+
+      <!-- 01 KalibRAG -->
+      <article class="showcase reveal" id="proj-kalibrag">
+        <div class="sc-media" data-tabs>
+          <div class="media-tabs" role="tablist" aria-label="KalibRAG media view">
+            <button class="media-tab" role="tab" aria-selected="true" data-tab="demo">CLI Demo</button>
+            <button class="media-tab" role="tab" aria-selected="false" data-tab="bench">Benchmark</button>
+          </div>
+          <div class="media-panel active" data-panel="demo">
+            <div class="media-frame" data-zoom>
+              <img src="assets/kalibrag-demo.gif" alt="kalibrag v0.3.6 zero-key CLI evaluation run animated walkthrough" loading="lazy">
+            </div>
+            <div class="media-cap"><span>Zero-key CLI run · kalibrag 0.3.6</span><span>click to zoom</span></div>
+          </div>
+          <div class="media-panel" data-panel="bench">
+            <div class="media-frame" data-zoom>
+              <img src="assets/kalibrag-benchmark.svg" alt="KalibRAG shadow benchmark ITT accuracy comparison chart against ragas and deepeval" loading="lazy">
+            </div>
+            <div class="media-cap"><span>Shadow benchmark · vs. ragas &amp; deepeval</span><span>click to zoom</span></div>
+          </div>
+        </div>
+        <div class="sc-copy">
+          <div class="sc-top">
+            <span class="sc-idx">01 / 04</span>
+            <span class="badge ok">Beta · v0.3.6</span>
+            <span class="badge">TestPyPI</span>
+          </div>
+          <h3>KalibRAG</h3>
+          <p class="sc-q">“Why should an evaluator prove each claim from context — and honestly score abstention — instead of emitting one opaque number?”</p>
+          <p class="sc-desc">Open-source, config-driven claim-proof faithfulness and subgraph-grounding harness for RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 CI matrix, pyright clean, and bandit clean (0 Medium/High).</p>
+          <div class="sc-metrics">
+            <div><b>420</b><span>Tests passed</span></div>
+            <div><b>80.9%</b><span>Pooled-1800 Acc</span></div>
+            <div><b>0.873</b><span>Core-700 AUC</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Pydantic v2</span><span class="tag">LiteLLM</span><span class="tag">RAG Evaluation</span><span class="tag">pytest</span>
+          </div>
+          <div class="sc-links">
+            <a class="btn primary sm" href="https://github.com/devy52/kalibrag" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 JobShield -->
+      <article class="showcase flip reveal" id="proj-jobshield">
+        <div class="sc-media">
+          <div class="carousel light-ui" data-carousel="jobshield" tabindex="0" aria-label="JobShield walkthrough carousel">
+            <div class="bezel-bar"><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-url">jobshield-nbd8.onrender.com</span></div>
+            <div class="car-stage">
+              <figure class="car-slide active" data-caption="Paste job posting or recruiter message"><img src="assets/frames/jobshield/01.png" alt="JobShield landing screen for pasting a job posting or recruiter message"></figure>
+              <figure class="car-slide" data-caption="Sample scam verdict — 100/100 High Risk"><img src="assets/frames/jobshield/02.png" alt="JobShield High Risk 100/100 verdict gauge for Amazon typosquat sample" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Why This Verdict — grounded evidence"><img src="assets/frames/jobshield/03.png" alt="JobShield Why This Verdict tab with verbatim flagged phrases" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Company & Role — live footprint & salary"><img src="assets/frames/jobshield/04.png" alt="JobShield Company and Role tab showing live hiring board and salary references" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Deterministic Score Ledger (100% Python)"><img src="assets/frames/jobshield/05.png" alt="JobShield pure-Python Deterministic Score Ledger rule breakdown" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Details & Trace — inspect agent work"><img src="assets/frames/jobshield/06.png" alt="JobShield Details and Trace tab showing extracted claims and pipeline checks" loading="lazy"></figure>
+            </div>
+            <div class="car-controls">
+              <span class="car-info"><b>01/06</b><span class="car-lbl">Paste job posting or recruiter message</span></span>
+              <div class="car-nav">
+                <button class="car-btn prev" type="button" aria-label="Previous JobShield slide">‹</button>
+                <div class="car-dots" role="tablist" aria-label="JobShield slides"></div>
+                <button class="car-btn next" type="button" aria-label="Next JobShield slide">›</button>
+                <button class="car-btn play" type="button" aria-label="Pause auto-advance" title="Play / Pause">❚❚</button>
+              </div>
+            </div>
+          </div>
+          <div class="media-cap"><span>Click any frame to zoom · ← / → keys supported</span><span>6 interactive screens</span></div>
+        </div>
+        <div class="sc-copy">
+          <div class="sc-top">
+            <span class="sc-idx">02 / 04</span>
+            <span class="badge ok">Live on Render</span>
+            <span class="badge">AMD Hackathon</span>
+          </div>
+          <h3>JobShield</h3>
+          <p class="sc-q">“How do you keep an LLM from inventing a risk score when real job seekers rely on the verdict?”</p>
+          <p class="sc-desc">Tool-calling agent verifying job postings and WhatsApp/Telegram recruiter messages against WHOIS domain age, live web search, confirmed-domain typosquat similarity, and ATS hiring footprints. A pure-Python point-by-point risk ledger overrides any model score, with a code-only fallback.</p>
+          <div class="sc-metrics">
+            <div><b>0.920</b><span>Precision</span></div>
+            <div><b>0.836</b><span>F1 (60 cases)</span></div>
+            <div><b>0.850</b><span>Accuracy</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Tool-Calling Agent</span><span class="tag">Docker</span>
+          </div>
+          <div class="sc-links">
+            <a class="btn primary sm" href="https://jobshield-nbd8.onrender.com/" target="_blank" rel="noopener">Live Demo <span class="arrow">↗</span></a>
+            <a class="btn sm" href="https://github.com/devy52/JobShield" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 RepoSage -->
+      <article class="showcase reveal" id="proj-reposage">
+        <div class="sc-media">
+          <div class="carousel light-ui" data-carousel="reposage" tabindex="0" aria-label="RepoSage walkthrough carousel">
+            <div class="bezel-bar"><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-url">localhost:3000 · reposage (offline mode)</span></div>
+            <div class="car-stage">
+              <figure class="car-slide active" data-caption="Community Copilot (ACL: Public only)"><img src="assets/frames/reposage/01.png" alt="RepoSage Copilot chat interface with Community ACL Public only badge"></figure>
+              <figure class="car-slide" data-caption="Grounded answer with [1][2][3] citations"><img src="assets/frames/reposage/02.png" alt="RepoSage grounded FastAPI answer with inline citations and source cards" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Execution trace inspector (5 spans)"><img src="assets/frames/reposage/03.png" alt="RepoSage 5-span execution trace inspector view" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="/eval — 0 leaks, 0.000 ASR, dry-run note"><img src="assets/frames/reposage/04.png" alt="RepoSage Evaluation and Security Dashboard showing 0 leaks and dry-run disclosure" loading="lazy"></figure>
+              <figure class="car-slide" data-caption="Recall@5 with 95% Bootstrap CI chart"><img src="assets/frames/reposage/05.png" alt="RepoSage Recall@5 bootstrap confidence interval whisker chart" loading="lazy"></figure>
+            </div>
+            <div class="car-controls">
+              <span class="car-info"><b>01/05</b><span class="car-lbl">Community Copilot (ACL: Public only)</span></span>
+              <div class="car-nav">
+                <button class="car-btn prev" type="button" aria-label="Previous RepoSage slide">‹</button>
+                <div class="car-dots" role="tablist" aria-label="RepoSage slides"></div>
+                <button class="car-btn next" type="button" aria-label="Next RepoSage slide">›</button>
+                <button class="car-btn play" type="button" aria-label="Pause auto-advance" title="Play / Pause">❚❚</button>
+              </div>
+            </div>
+          </div>
+          <div class="media-cap"><span>Click any frame to zoom · ← / → keys supported</span><span>5 interactive screens</span></div>
+        </div>
+        <div class="sc-copy">
+          <div class="sc-top">
+            <span class="sc-idx">03 / 04</span>
+            <span class="badge accent">Flagship</span>
+            <span class="badge">Dec 2026</span>
+          </div>
+          <h3>RepoSage</h3>
+          <p class="sc-q">“How do you ship a support copilot that refuses to hallucinate or leak cross-tenant context?”</p>
+          <p class="sc-desc">Cited-RAG + bounded-agent copilot over FastAPI docs and issues: pgvector + FTS hybrid retrieval, RRF, MiniLM cross-encoder reranking, SQL-level ACLs across two simulated tenants, layered injection defenses, and a SHA-256 human-approval gate. Offline security suites passed cleanly; full live A–E ablation awaits provider keys and ingested DB.</p>
+          <div class="sc-metrics">
+            <div><b>139</b><span>CI tests passed</span></div>
+            <div><b>0</b><span>ACL leaks (12)</span></div>
+            <div><b>0.0%</b><span>ASR (16 cases)</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">pgvector</span><span class="tag">Next.js</span><span class="tag">Cross-Encoder</span>
+          </div>
+          <div class="sc-links">
+            <a class="btn primary sm" href="https://github.com/devy52/RepoSage" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 GraphRAG -->
+      <article class="showcase flip reveal" id="proj-graphrag">
+        <div class="sc-media" data-tabs>
+          <div class="media-tabs" role="tablist" aria-label="GraphRAG media view">
+            <button class="media-tab" role="tab" aria-selected="true" data-tab="demo">Live UI</button>
+            <button class="media-tab" role="tab" aria-selected="false" data-tab="bench">Benchmark</button>
+          </div>
+          <div class="media-panel active" data-panel="demo">
+            <div class="carousel" data-carousel="graphrag" tabindex="0" aria-label="GraphRAG walkthrough carousel">
+              <div class="bezel-bar"><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-dot"></span><span class="bezel-url">localhost:8001/ui · neo4j + pgvector</span></div>
+              <div class="car-stage">
+                <figure class="car-slide active" data-caption="Enterprise GraphRAG UI (pgvector + Neo4j)"><img src="assets/frames/graphrag/01.png" alt="Enterprise GraphRAG initial chat interface with pgvector and Neo4j status pills"></figure>
+                <figure class="car-slide" data-caption="GRAPH route answer + traversed subgraph"><img src="assets/frames/graphrag/02.png" alt="GraphRAG answer showing GRAPH route, latency breakdown, and 13-node subgraph" loading="lazy"></figure>
+                <figure class="car-slide" data-caption="Source Citation Verification modal"><img src="assets/frames/graphrag/03.png" alt="GraphRAG Source Citation Verification modal with grounding passage" loading="lazy"></figure>
+                <figure class="car-slide" data-caption="Neo4j knowledge graph (71 nodes, 150 edges)"><img src="assets/frames/graphrag/04.png" alt="Interactive Neo4j ontology graph with 71 nodes and 150 edges" loading="lazy"></figure>
+                <figure class="car-slide" data-caption="Telemetry — DB health, cache & model gateway"><img src="assets/frames/graphrag/05.png" alt="GraphRAG Telemetry tab showing DB health, LRU cache, and NVIDIA NIM gateway" loading="lazy"></figure>
+              </div>
+              <div class="car-controls">
+                <span class="car-info"><b>01/05</b><span class="car-lbl">Enterprise GraphRAG UI (pgvector + Neo4j)</span></span>
+                <div class="car-nav">
+                  <button class="car-btn prev" type="button" aria-label="Previous GraphRAG slide">‹</button>
+                  <div class="car-dots" role="tablist" aria-label="GraphRAG slides"></div>
+                  <button class="car-btn next" type="button" aria-label="Next GraphRAG slide">›</button>
+                  <button class="car-btn play" type="button" aria-label="Pause auto-advance" title="Play / Pause">❚❚</button>
+                </div>
+              </div>
+            </div>
+            <div class="media-cap"><span>Click any frame to zoom · ← / → keys supported</span><span>5 interactive screens</span></div>
+          </div>
+          <div class="media-panel" data-panel="bench">
+            <div class="media-frame" data-zoom>
+              <img src="assets/graphrag-benchmark.svg" alt="Hybrid GraphRAG 50-question empirical benchmark comparison chart vs vector-only baseline" loading="lazy">
+            </div>
+            <div class="media-cap"><span>50-Q empirical benchmark · 3-run repeatability</span><span>click to zoom</span></div>
+          </div>
+        </div>
+        <div class="sc-copy">
+          <div class="sc-top">
+            <span class="sc-idx">04 / 04</span>
+            <span class="badge">Oct 2026</span>
+            <span class="badge">3-Run Repeat</span>
+          </div>
+          <h3>GraphRAG</h3>
+          <p class="sc-q">“Where does vector-only RAG break on multi-hop technical questions — and how much does graph topology recover?”</p>
+          <p class="sc-desc">Dual-store Neo4j + pgvector retrieval over arXiv papers with bounded LangGraph refinement (~399ms) and a deterministic AST citation gate. Achieved 100% routing determinism across 3 repeated runs (trade-off: P50 latency 5.9s, dominated by remote NIM transit).</p>
+          <div class="sc-metrics">
+            <div><b>+61%</b><span>Fact Score</span></div>
+            <div><b>0.967</b><span>3-Hop Score</span></div>
+            <div><b>0.0%</b><span>Invalid Cites</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Neo4j</span><span class="tag">pgvector</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span>
+          </div>
+          <div class="sc-links">
+            <a class="btn primary sm" href="https://github.com/devy52/GraphRAG-For-Enterprise-Data-Arxiv-" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
     </div>
+  </section>
+
+  <!-- MORE SYSTEMS & SIDE BUILDS -->
+  <section class="block" id="more">
+    <div class="wrap">
+      <div class="section-head compact reveal">
+        <div>
+          <span class="kicker">L2+ / Full Trail</span>
+          <h2>More shipped systems &amp; builds</h2>
+        </div>
+        <p>Focused backend infrastructure, computer vision, hackathon architecture, and personal tools.</p>
+      </div>
+
+      <div class="index-grid reveal">
+        <article class="index-card">
+          <div class="index-row">
+            <h4><a href="https://github.com/devy52/TenantBook-API-Backend" target="_blank" rel="noopener">TenantBook</a></h4>
+            <span class="index-meta">Backend · Aug 2026</span>
+          </div>
+          <p>Multi-tenant booking API with database-enforced isolation (Postgres RLS), JWT/role guards, interval-overlap pre-check backed by a GiST exclusion constraint, Redis token-bucket rate limiting, and idempotent Celery jobs.</p>
+          <div class="index-foot">
+            <span>FastAPI · Postgres RLS · Redis · Celery · 52 tests (100%)</span>
+            <a href="https://github.com/devy52/TenantBook-API-Backend" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="index-card">
+          <div class="index-row">
+            <h4><a href="https://github.com/devy52/PDOS-Private-Document-Oracle-System" target="_blank" rel="noopener">PDOS</a></h4>
+            <span class="index-meta">Hackathon · Aug 2026 · Backend retired</span>
+          </div>
+          <p>Clearance-gated enterprise search (All Staff / Management / Executive) via Postgres RLS and HR approval routing for above-clearance hits. Architecture and RLS security model designed by me; UI scaffolded via native.builder from my spec.</p>
+          <div class="index-foot">
+            <span>TypeScript · React · Supabase RLS · Fireworks AI</span>
+            <a href="https://github.com/devy52/PDOS-Private-Document-Oracle-System" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="index-card">
+          <div class="index-row">
+            <h4>MC-TFT</h4>
+            <span class="index-meta">B.Tech Major Project · 2025</span>
+          </div>
+          <p>Real-time pipeline tracking a target person across 4 simultaneous, non-overlapping CCTV streams via face embeddings and cosine similarity. Compared MTCNN, RetinaFace, and YOLOv8-Face and selected RetinaFace; addressed occlusion drift and low-light mismatches.</p>
+          <div class="index-foot">
+            <span>Python · RetinaFace · ArcFace · CSRT · GFPGAN · Flask</span>
+            <span>04 streams</span>
+          </div>
+        </article>
+
+        <article class="index-card">
+          <div class="index-row">
+            <h4><a href="https://github.com/devy52/JobRadar" target="_blank" rel="noopener">JobRadar</a></h4>
+            <span class="index-meta">Side Build · Phase 6 pending</span>
+          </div>
+          <p>Self-hostable India and global remote job aggregator with resume parsing, deterministic ATS scoring, rule-based scam filtering, and a Kanban tracker in a React UI — companion JobShield integration queued next.</p>
+          <div class="index-foot">
+            <span>Python · FastAPI · PostgreSQL · React · TypeScript</span>
+            <a href="https://github.com/devy52/JobRadar" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="index-card">
+          <div class="index-row">
+            <h4>NestLoc</h4>
+            <span class="index-meta">Side Build · v2.0 Hardened</span>
+          </div>
+          <p>Family location-safety &amp; SOS Android app: geofence GPS triggers, offline India Post DigiPin conversion, named places, live map, 15 Supabase migrations, and 27 unit test tasks passing.</p>
+          <div class="index-foot">
+            <span>Kotlin · Jetpack Compose · Supabase · FCM</span>
+            <span>Private family app</span>
+          </div>
+        </article>
+
+        <article class="index-card">
+          <div class="index-row">
+            <h4>Email Classifier</h4>
+            <span class="index-meta">Side Build · 222 tests</span>
+          </div>
+          <p>Privacy-first Gmail classifier and Telegram alert daemon with an Indian PII detector and React SPA — awaiting OAuth/key setup and real-mailbox calibration.</p>
+          <div class="index-foot">
+            <span>Python · LangGraph · FastAPI · React</span>
+            <span>Code complete</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH (STICKY + ACCORDION) -->
+  <section class="block" id="approach">
+    <div class="wrap">
+      <div class="split-editorial">
+        <div class="sticky-col reveal">
+          <span class="kicker">L3 / Approach</span>
+          <h2>How these systems stay predictable.</h2>
+          <p>Four engineering boundaries enforced across every project — keeping AI probabilistic only where judgment actually belongs.</p>
+        </div>
+
+        <div class="accordion reveal" id="approachAcc">
+          <div class="acc-item open">
+            <button class="acc-trigger" type="button" aria-expanded="true">
+              <span class="acc-left"><span class="acc-num">01</span><span class="acc-title">Deterministic Core</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  LLMs parse unstructured input and draft explanations. Pure Python rules, SQL constraints, and typed schemas own scoring, access checks, and state transitions — so identical inputs produce identical, auditable results.
+                  <div class="tags"><span class="tag">Pure-Python Risk Ledgers</span><span class="tag">GiST Exclusion</span><span class="tag">Pydantic v2</span><span class="tag">SHA-256 Approval Gates</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-left"><span class="acc-num">02</span><span class="acc-title">Hybrid Retrieval &amp; ACLs</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  Dense embeddings alone miss exact terms, multi-hop relations, and tenant boundaries. I pair pgvector with PostgreSQL FTS or Neo4j traversals, rerank locally, and enforce tenant ACLs inside SQL before ranking.
+                  <div class="tags"><span class="tag">pgvector + FTS + RRF</span><span class="tag">Neo4j Cypher</span><span class="tag">MiniLM Reranker</span><span class="tag">Postgres RLS</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-left"><span class="acc-num">03</span><span class="acc-title">Empirical Evaluation</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  Every system is measured against baselines with honest failure modes — whether that means 3-run repeatability in GraphRAG, real-world false positives in JobShield, dry-run disclosures in RepoSage, or shadow runs against ragas and deepeval in KalibRAG.
+                  <div class="tags"><span class="tag">Shadow Benchmarks</span><span class="tag">Bootstrap CIs</span><span class="tag">Abstention Checks</span><span class="tag">AST Citation Gates</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-left"><span class="acc-num">04</span><span class="acc-title">Production Hygiene</span></span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-inner">
+                <div class="acc-body">
+                  CI matrices across Python versions and OSes, static typing with pyright, bandit scans, multi-provider LLM fallback chains, rate limiting, and explicit error handling — never silent failures or magic numbers.
+                  <div class="tags"><span class="tag">pytest</span><span class="tag">pyright</span><span class="tag">bandit</span><span class="tag">Docker</span><span class="tag">Redis / Celery</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="block" id="journey">
+    <div class="wrap">
+      <div class="section-head compact reveal">
+        <div>
+          <span class="kicker">L4 / Journey</span>
+          <h2>Experience, education &amp; credentials</h2>
+        </div>
+        <p>Verified milestones, without padding.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-date">Aug 2026</div>
+          <div class="tl-body">
+            <h3>IBM RAG and Agentic AI Professional Certificate V3</h3>
+            <div class="tl-role">Coursera · 10-Course Specialization</div>
+            <p>Completed the full 10-course sequence spanning advanced RAG, LangChain/LangGraph, multi-agent frameworks, MCP, multimodal apps, and capstone engineering.</p>
+            <details class="courses" id="ibmCourses">
+              <summary aria-expanded="false">View 10 courses</summary>
+              <ol>
+                <li>Advanced RAG with Vector Databases &amp; Retrievers</li>
+                <li>Agentic AI with LangChain &amp; LangGraph</li>
+                <li>Agentic AI with LangGraph, CrewAI, AutoGen &amp; BeeAI</li>
+                <li>Build AI Agents Using MCP</li>
+                <li>Build Multimodal Generative AI Applications</li>
+                <li>Develop Generative AI Applications</li>
+                <li>Fundamentals of Building AI Agents</li>
+                <li>Generative AI Engineering with Transformers &amp; LLMs</li>
+                <li>Generative AI: Foundation Models &amp; Platforms</li>
+                <li>Capstone Project</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">May 2021 – Jun 2025</div>
+          <div class="tl-body">
+            <h3>VNR Vignana Jyothi Institute of Engineering &amp; Technology</h3>
+            <div class="tl-role">B.Tech — CSE (AI &amp; ML) · Hyderabad · CGPA 8.3 / 10</div>
+            <p>Focused on machine learning, computer vision, and applied systems engineering. Culminated in MC-TFT, a real-time multi-camera target face tracking pipeline across 4 non-overlapping CCTV streams.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jun 2023 – Jul 2023</div>
+          <div class="tl-body">
+            <h3>HDLC Technologies</h3>
+            <div class="tl-role">Software Developer Intern (Python Programming) · Remote · 8 Weeks</div>
+            <p>Completed an 8-week AICTE-listed remote internship in Python programming; delivered assigned application tasks per project specifications. Cert ID: <span class="mono">HDLC/IT/JN/3004</span>.</p>
+            <div class="tl-links">
+              <a class="btn sm ghost" href="HDLC_Internship_Certificate.pdf" target="_blank" rel="noopener">View Certificate <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Credential</div>
+          <div class="tl-body">
+            <h3>Certified Data Science Associate Program</h3>
+            <div class="tl-role">ICTRD Kaushalpith · ID: AZ99044772</div>
+            <p>Foundational certification in Python data workflows, statistics, and applied data science.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="section-head compact reveal">
+        <div>
+          <span class="kicker">L4+ / Capabilities</span>
+          <h2>Proven vs. exploratory</h2>
+        </div>
+        <p>Split honestly: shipped and tested in real systems versus lighter or course-wired tooling.</p>
+      </div>
+
+      <div class="cap-split reveal">
+        <div class="cap-box">
+          <span class="kicker ok">Shipped &amp; Tested</span>
+          <h3>Core stack</h3>
+          <div class="cap-group">
+            <div class="cap-label">Generative AI &amp; Evaluation</div>
+            <div class="tags">
+              <span class="tag">RAG (Hybrid / RRF / Rerank)</span><span class="tag">GraphRAG</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Tool-Calling Agents</span><span class="tag">Structured Outputs</span><span class="tag">RAG Evaluation</span><span class="tag">Hallucination Testing</span><span class="tag">OpenRouter</span><span class="tag">Fireworks AI</span><span class="tag">NVIDIA NIM</span><span class="tag">Gemini API</span>
+            </div>
+          </div>
+          <div class="cap-group">
+            <div class="cap-label">Backend &amp; Databases</div>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy 2.0 (async)</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Row-Level Security</span><span class="tag">Neo4j</span><span class="tag">Redis</span><span class="tag">Celery</span><span class="tag">Supabase</span><span class="tag">SQL</span><span class="tag">REST APIs</span><span class="tag">pandas</span>
+            </div>
+          </div>
+          <div class="cap-group">
+            <div class="cap-label">ML &amp; Computer Vision</div>
+            <div class="tags">
+              <span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">HF Transformers</span><span class="tag">RetinaFace</span><span class="tag">ArcFace</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">GFPGAN</span>
+            </div>
+          </div>
+          <div class="cap-group">
+            <div class="cap-label">Frontend, Testing &amp; Delivery</div>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">pytest</span><span class="tag">pyright</span><span class="tag">Git</span><span class="tag">Render</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-box muted">
+          <span class="kicker muted">Lighter Exposure</span>
+          <h3>Exploratory / course-wired</h3>
+          <div class="cap-group">
+            <div class="cap-label">Used in courses or prototypes</div>
+            <div class="tags">
+              <span class="tag">CrewAI</span><span class="tag">AutoGen</span><span class="tag">MCP Agents</span><span class="tag">LlamaIndex</span><span class="tag">FAISS</span><span class="tag">ChromaDB</span>
+            </div>
+          </div>
+          <div class="cap-group" style="margin-top:26px;">
+            <div class="cap-label">Currently exploring</div>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-1); line-height:1.65;">External beta feedback on <span class="mono" style="color:var(--ink-0);">kalibrag v0.3.6</span>, probability calibration for strict faithfulness metrics, and integrating JobShield scoring into JobRadar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="contact-grid reveal">
+        <div class="contact-left">
+          <span class="kicker">L5 / Output &amp; Contact</span>
+          <h2>If the problem is real, <span>let’s talk.</span></h2>
+          <p>Always up for hard engineering problems where AI has to hold up outside a demo — across teams, early-stage builds, and systems-first roles. Based in Hyderabad; open to remote or relocating.</p>
+          <div class="contact-links">
+            <button type="button" class="email-copy-pill" id="copyEmailBtn" aria-label="Copy email address devy522003@gmail.com">
+              <span>Email: devy522003@gmail.com</span>
+              <span class="copy-icon" id="copyIcon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="contact-links" style="margin-top:12px;">
+            <a class="btn ghost sm" href="https://github.com/devy52" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+            <a class="btn ghost sm" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+            <a class="btn ghost sm" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume PDF <span class="arrow">↗</span></a>
+          </div>
+        </div>
+
+        <div class="starter-card">
+          <span class="kicker muted">Start with context</span>
+          <form class="ctx-form" id="ctxForm">
+            <div class="ctx-row">
+              <div class="ctx-field">
+                <label for="ctxName">Name</label>
+                <input id="ctxName" name="name" type="text" placeholder="Your name" autocomplete="name">
+              </div>
+              <div class="ctx-field">
+                <label for="ctxFrom">Email / Company</label>
+                <input id="ctxFrom" name="from" type="text" placeholder="you@company.com">
+              </div>
+            </div>
+            <div class="ctx-field">
+              <label for="ctxMsg">Context</label>
+              <textarea id="ctxMsg" name="message" rows="3" placeholder="What are you building, or what caught your eye?"></textarea>
+            </div>
+            <div class="starter-actions" style="align-items:center; justify-content:space-between;">
+              <button type="submit" class="btn primary sm">Prepare email <span class="arrow">↗</span></button>
+              <span class="ctx-note">Opens your mail app · nothing stored</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Devvrat Yadav · Hyderabad, India</span>
+    <span>© 2026 · Static single-file portfolio</span>
   </div>
-  <div class="schem-hint">← drag / scroll to explore · click a node to jump →</div>
-</section>
-
-<section class="section" id="experience">
-  <div class="tag">$ cat experience.log</div>
-  <h2 class="stitle">Experience</h2>
-  <div class="card proj terminal-panel">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/experience/hdlc_internship.log</span></div>
-    <div class="proj-head"><h3>HDLC Technologies <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Software Developer Intern (Python Programming)</span></h3><span class="flag">Internship</span></div>
-    <p class="ctx">Jun 2023 – Jul 2023 · Remote · AICTE-listed 8-week program · Cert ID: HDLC/IT/JN/3004</p>
-    <p class="desc">Completed an 8-week remote AICTE-listed internship in Python programming; developed and delivered assigned application tasks per project specifications.</p>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">Application Development</span><span class="chip">Remote</span></div>
-      <div class="proj-stat mono"><b>08</b><span>weeks</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="HDLC_Internship_Certificate.pdf" target="_blank" rel="noopener">Certificate ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="systems">
-  <div class="tag">$ ls ~/systems --verbose</div>
-  <h2 class="stitle">Seven shipped systems</h2>
-  <p class="subcap">Real edge cases, real trade-offs, real constraints.</p>
-
-  <div class="card proj terminal-panel" id="proj-reposage">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/reposage.py</span></div>
-    <div class="proj-head"><h3>RepoSage <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Cited-RAG Support Copilot</span></h3><span class="flag">Flagship</span></div>
-    <p class="ctx">Dec 2026 · FastAPI docs &amp; issues copilot</p>
-    <p class="qline">“How do you ship a support copilot that refuses to hallucinate or leak cross-tenant context?”</p>
-    <p class="desc">Cited-RAG and bounded-agent copilot over the FastAPI repository's docs and issues: hybrid retrieval (pgvector + PostgreSQL FTS, RRF, MiniLM cross-encoder reranking), code-validated citations, and explicit refusal on weak evidence. Enforces SQL-level ACLs across two simulated tenants with layered prompt-injection defenses — achieving 0 leaks (12 ACL cases) and 0% attack success (16 injection cases) on offline suites, a SHA-256 human-approval gate on maintainer replies, and 139 pytest passed in CI (120 unit, 13 security, 6 E2E). Full Config A–E live ablation awaits provider keys and ingested DB.</p>
-    <div class="proj-media">
-      <figure class="gif" data-zoom><img src="assets/reposage-demo.gif" alt="RepoSage animated walkthrough showing grounded citations, 5-span execution trace inspector, /eval security dashboard, and bootstrap CI chart" loading="lazy"><figcaption><span>Interactive walkthrough · citations → trace → /eval → CI</span><span>click to zoom</span></figcaption></figure>
-    </div>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Postgres/pgvector</span><span class="chip">Next.js</span><span class="chip">Cross-Encoder</span></div>
-      <div class="proj-stat mono"><b>139</b><span>CI tests passed</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/RepoSage" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-kalibrag">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/kalibrag.py</span></div>
-    <div class="proj-head"><h3>KalibRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Claim-Proof RAG Evaluation Framework</span></h3><span class="flag">Beta · v0.3.6</span></div>
-    <p class="ctx">Open-source Evaluation Harness · TestPyPI pre-release · Dec 2026</p>
-    <p class="qline">“Why should an evaluator prove each claim from context — and honestly score abstention — instead of asking for one opaque number?”</p>
-    <p class="desc">Standalone, config-driven evaluation framework for claim-proof faithfulness and subgraph grounding across RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 smoke matrix, 420 passing tests (0 skipped), pyright clean, and bandit clean (0 Medium/High). Shadow-benchmarked against ragas, ragchecker, trulens, and deepeval:</p>
-    <div class="proj-media two">
-      <figure class="chart" data-zoom><img src="assets/kalibrag-demo.gif" alt="kalibrag v0.3.6 zero-key CLI run animated demo" loading="lazy"><figcaption><span>CLI walkthrough · kalibrag 0.3.6 (zero-key example)</span><span>click to zoom</span></figcaption></figure>
-      <figure class="chart" data-zoom><img src="assets/kalibrag-benchmark.svg" alt="KalibRAG shadow benchmark ITT accuracy chart vs ragas and deepeval across Pooled-1800, Core-700, RAGBench, and FRAMES Arm B" loading="lazy"><figcaption><span>Shadow benchmark · ITT accuracy % vs. ragas &amp; deepeval</span><span>click to zoom</span></figcaption></figure>
-    </div>
-    <table class="mini-bench">
-      <thead><tr><th>Benchmark</th><th>kalibrag</th><th>ragas</th><th>deepeval</th></tr></thead>
-      <tbody>
-        <tr><td>Pooled-1800 (ITT Acc / AUC)</td><td><b>80.9% / 0.840</b></td><td>72.4% / 0.752</td><td>54.9% / 0.569</td></tr>
-        <tr><td>Core-700 (ITT Acc / AUC)</td><td><b>83.4% / 0.873</b></td><td>72.6% / 0.751</td><td>—</td></tr>
-        <tr><td>RAGBench N=60 (ITT Acc / Err)</td><td><b>78.3% / 0.0%</b></td><td>60.0% / 6.7%</td><td>35.0% / 28.3%</td></tr>
-        <tr><td>FRAMES Arm B (Abstention)</td><td><b>100% / 1.000</b></td><td>52.0% / 0.542</td><td>44.0% / 0.500</td></tr>
-      </tbody>
-    </table>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">Pydantic v2</span><span class="chip">LiteLLM</span><span class="chip">RAG Evaluation</span><span class="chip">pytest</span><span class="chip">pyright</span></div>
-      <div class="proj-stat mono"><b>420</b><span>passing tests</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/kalibrag" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-jobshield">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/jobshield.py</span></div>
-    <div class="proj-head"><h3>JobShield <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Evidence-Grounded Job Scam Verification Agent</span></h3><span class="flag">Live</span></div>
-    <p class="ctx">AMD Developer Hackathon, ACT II — Unicorn Track · Redesigned Jul–Dec 2026</p>
-    <p class="qline">“How do you keep an LLM from inventing a risk score when real job seekers rely on the verdict?”</p>
-    <p class="desc">Tool-calling agent that verifies job postings and off-platform recruiter messages against live evidence: WHOIS domain age, web search, typosquat similarity to confirmed official domains, and live ATS hiring footprint. Scoring stays out of the LLM — a pure-Python, point-by-point risk ledger overrides any model score, with a code-only fallback. Benchmarked on 60 real-world cases (30 scams / 30 legitimate across India, US, UK, Global): 0.920 Precision, 0.767 Recall, 0.836 F1, 0.850 Accuracy, 0 runtime errors.</p>
-    <div class="proj-media">
-      <figure class="gif" data-zoom><img src="assets/jobshield-demo.gif" alt="JobShield animated walkthrough showing posting input, 100/100 High Risk verdict, grounded evidence, live footprint, Deterministic Score Ledger, and agent trace" loading="lazy"><figcaption><span>Live walkthrough · paste → verdict → evidence → ledger → trace</span><span>click to zoom</span></figcaption></figure>
-    </div>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Tool-Calling Agent</span><span class="chip">Docker</span><span class="chip">Render</span></div>
-      <div class="proj-stat mono"><b>0.920</b><span>precision (60-case eval)</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://jobshield-nbd8.onrender.com/" target="_blank" rel="noopener">Live Demo ↗</a>
-      <a class="pill sm" href="https://github.com/devy52/JobShield" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-graphrag">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/graphrag.py</span></div>
-    <div class="proj-head"><h3>GraphRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Dual-Store Enterprise Retrieval</span></h3></div>
-    <p class="ctx">Enterprise RAG System · Oct 2026</p>
-    <p class="qline">“Where does vector-only RAG break on multi-hop technical questions — and how much does explicit graph topology recover?”</p>
-    <p class="desc">Dual-store Neo4j and pgvector GraphRAG over arXiv papers with bounded LangGraph evidence refinement (~399ms), a deterministic AST citation gate, and a Material 3 UI. Evaluated across 3 independent runs with 100% retrieval and routing determinism across all 50 canonical queries (P50 latency 5.9s, dominated by remote inference transit):</p>
-    <div class="proj-media two">
-      <figure class="gif" data-zoom><img src="assets/graphrag-demo.gif" alt="Enterprise GraphRAG live walkthrough showing pgvector + Neo4j chat, GRAPH route, citation verification modal, 71-node knowledge graph, and telemetry" loading="lazy"><figcaption><span>Live walkthrough · query → cite modal → graph → telemetry</span><span>click to zoom</span></figcaption></figure>
-      <figure class="chart" data-zoom><img src="assets/graphrag-benchmark.svg" alt="Hybrid GraphRAG 50-question benchmark comparison chart vs vector-only baseline" loading="lazy"><figcaption><span>50-Q empirical benchmark · 3-run repeatability</span><span>click to zoom</span></figcaption></figure>
-    </div>
-    <table class="mini-bench">
-      <thead><tr><th>50-Q Metric</th><th>Vector Baseline</th><th>Hybrid GraphRAG</th><th>Gain</th></tr></thead>
-      <tbody>
-        <tr><td>Fact Score (Mean)</td><td>0.542</td><td><b>0.872 ± 0.006</b></td><td>+61.0%</td></tr>
-        <tr><td>Strict Success Rate</td><td>35.0% (14/40)</td><td><b>75.0% (30 ± 1/40)</b></td><td>+114.3%</td></tr>
-        <tr><td>3-Hop Fact Score</td><td>0.400</td><td><b>0.967 ± 0.029</b></td><td>+141.7%</td></tr>
-        <tr><td>OOS Abstention / Invalid Cites</td><td>10/10 / 0.0%</td><td><b>10/10 / 0.0%</b></td><td>Tied</td></tr>
-      </tbody>
-    </table>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">Neo4j</span><span class="chip">pgvector</span><span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
-      <div class="proj-stat mono"><b>+61%</b><span>fact score vs vector</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/GraphRAG-For-Enterprise-Data-Arxiv-" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-pdos">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/pdos.ts</span></div>
-    <div class="proj-head"><h3>PDOS <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Private Discovery Oracle System</span></h3></div>
-    <p class="ctx">lablab.ai AI Factory Hackathon · Aug 2026 · Demo backend retired</p>
-    <p class="desc">Enterprise RAG system with three-tier, clearance-gated retrieval (All Staff / Management / Executive) via Postgres RLS and a human-in-the-loop HR approval workflow for above-clearance document hits. Hybrid retrieval pipeline: pgvector HNSW + full-text search + reciprocal rank fusion, reranked with a Fireworks-hosted Qwen3 model. Architecture, retrieval strategy, and RLS security model designed by me; UI scaffolded on native.builder from my spec.</p>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Postgres/pgvector</span><span class="chip">Supabase RLS</span><span class="chip">Fireworks AI</span></div>
-      <div class="proj-stat mono"><b>03</b><span>clearance tiers</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/PDOS-Private-Document-Oracle-System" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-tenantbook">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/tenantbook.py</span></div>
-    <div class="proj-head"><h3>TenantBook <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Multi-Tenant Booking &amp; Scheduling API</span></h3></div>
-    <p class="ctx">Backend Infrastructure · Aug 2026</p>
-    <p class="desc">Multi-tenant booking backend with database-enforced tenant isolation (Postgres Row-Level Security), JWT authentication, and role guards. Prevents double-booking under concurrency via an interval-overlap pre-check backed by a Postgres GiST exclusion constraint, paired with per-tenant Redis token-bucket rate limiting and idempotent Celery reminder jobs (52 pytest passed, 400/400 statements covered).</p>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2.0</span><span class="chip">PostgreSQL RLS</span><span class="chip">Redis</span><span class="chip">Celery</span></div>
-      <div class="proj-stat mono"><b>100%</b><span>test cov (52 tests)</span></div>
-    </div>
-    <div class="proj-links">
-      <a class="pill sm" href="https://github.com/devy52/TenantBook-API-Backend" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="card proj terminal-panel" id="proj-mctft">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/mc_tft.py</span></div>
-    <div class="proj-head"><h3>MC-TFT <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Multi-Camera Target Face Tracking System</span></h3></div>
-    <p class="ctx">B.Tech Major Project · 2025</p>
-    <p class="desc">Real-time pipeline detecting, recognizing, and tracking a target person across 4 simultaneous, non-overlapping CCTV streams via face embeddings and cosine-similarity matching. Compared MTCNN, RetinaFace, and YOLOv8-Face on structured evaluation and selected RetinaFace. Resolved occlusion-induced identity drift, low-light embedding mismatches, and multi-stream latency under load, with a Flask dashboard for live monitoring.</p>
-    <div class="proj-foot">
-      <div class="chips"><span class="chip">Python</span><span class="chip">RetinaFace</span><span class="chip">ArcFace</span><span class="chip">CSRT</span><span class="chip">GFPGAN</span><span class="chip">Flask</span><span class="chip">OpenCV</span></div>
-      <div class="proj-stat mono"><b>04</b><span>simultaneous streams</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="side-builds">
-  <div class="tag">$ ls ~/side-projects --status=active</div>
-  <h2 class="stitle">Side builds &amp; companion tools</h2>
-  <p class="subcap">Self-directed builds, companion apps, and workflow automations.</p>
-  <div class="side-list">
-    <div class="side-item">
-      <div class="row1"><h4><a href="https://github.com/devy52/JobRadar" target="_blank" rel="noopener">JobRadar (JobFinder) ↗</a></h4><span class="side-status">Shipped · Phase 6 pending</span></div>
-      <p class="oneliner">India and global remote job aggregator with resume parsing, ATS scoring, deterministic scam rules, and a Kanban tracker in a React NothingOS UI — pending final companion integration with JobShield.</p>
-      <div class="stack">Python · FastAPI · React · TypeScript</div>
-    </div>
-    <div class="side-item">
-      <div class="row1"><h4>NestLoc</h4><span class="side-status">v1.0 MVP + v2.0 Hardened</span></div>
-      <p class="oneliner">Family location-safety &amp; SOS Android app: auto-triggers GPS on a home geofence, converts coordinates to offline DigiPin (India Post's digital address code), with named places, live family map, 15 Supabase migrations, and 27 unit test tasks passing — built for my own family.</p>
-      <div class="stack">Kotlin · Jetpack Compose · Supabase · FCM</div>
-    </div>
-    <div class="side-item">
-      <div class="row1"><h4>Email Classifier</h4><span class="side-status">Code complete · 222 tests</span></div>
-      <p class="oneliner">Privacy-first Gmail classifier and Telegram alert daemon featuring an Indian PII detector and React SPA — pending user OAuth/key setup and real-mailbox calibration.</p>
-      <div class="stack">Python · LangGraph · FastAPI · React</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="capabilities">
-  <div class="tag">$ cat capabilities.json</div>
-  <h2 class="stitle">What's proven vs. what's exploratory</h2>
-  <p class="subcap">Split honestly: shipped and tested in real systems, versus lighter or exploratory tooling.</p>
-
-  <div class="cap-group"><div class="cap-label mono">Generative AI &amp; RAG</div><div class="chips"><span class="chip">RAG (Hybrid / RRF / Reranking)</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Tool-Calling Agents</span><span class="chip">Structured Outputs</span><span class="chip">Embeddings</span><span class="chip">Prompt Engineering</span><span class="chip">AI Output Validation</span><span class="chip">Hallucination Testing</span><span class="chip">OpenRouter</span><span class="chip">Fireworks AI</span><span class="chip">NVIDIA NIM</span><span class="chip">Gemini API</span></div></div>
-  <div class="cap-group"><div class="cap-label mono">Backend &amp; Databases</div><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2.0 (async)</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Row-Level Security</span><span class="chip">Neo4j</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Supabase</span><span class="chip">SQL</span><span class="chip">REST APIs</span><span class="chip">pandas</span></div></div>
-  <div class="cap-group"><div class="cap-label mono">ML &amp; Computer Vision</div><div class="chips"><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">HF Transformers</span><span class="chip">RetinaFace</span><span class="chip">ArcFace</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">GFPGAN</span></div></div>
-  <div class="cap-group"><div class="cap-label mono">Frontend, Tools &amp; Delivery</div><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Streamlit</span><span class="chip">Flask</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">Git</span><span class="chip">Render</span><span class="chip">Deterministic AI Workflows</span></div></div>
-  <div class="cap-group muted"><div class="cap-label mono">Exploratory / course-wired</div><div class="chips"><span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">MCP Agents</span><span class="chip">LlamaIndex</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span></div></div>
-</section>
-
-<section class="section" id="credentials">
-  <div class="tag">$ verify --credentials</div>
-  <h2 class="stitle">Certifications</h2>
-  <div class="card cred-card terminal-panel">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/credentials/ibm_rag_agentic_ai.cert</span></div>
-    <div class="name">IBM RAG and Agentic AI Professional Certificate V3</div>
-    <div class="issuer mono">Coursera · Aug 2026</div>
-    <details>
-      <summary>Course sequence (10)</summary>
-      <ol>
-        <li>Advanced RAG with Vector Databases &amp; Retrievers</li>
-        <li>Agentic AI with LangChain &amp; LangGraph</li>
-        <li>Agentic AI with LangGraph, CrewAI, AutoGen &amp; BeeAI</li>
-        <li>Build AI Agents Using MCP</li>
-        <li>Build Multimodal Generative AI Applications</li>
-        <li>Develop Generative AI Applications</li>
-        <li>Fundamentals of Building AI Agents</li>
-        <li>Generative AI Engineering with Transformers &amp; LLMs</li>
-        <li>Generative AI: Foundation Models &amp; Platforms</li>
-        <li>Capstone Project</li>
-      </ol>
-    </details>
-  </div>
-  <div class="card cred-card terminal-panel">
-    <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/credentials/ictrd_data_science.cert</span></div>
-    <div class="name">Certified Data Science Associate Program</div>
-    <div class="issuer mono">ICTRD Kaushalpith · ID: AZ99044772</div>
-  </div>
-</section>
-
-<section class="section outro" id="outro">
-  <div class="tag">$ contact --init</div>
-  <h2>Build something that has to hold up in the real world.</h2>
-  <p>Open to AI/ML Engineer and AI Evaluation roles. Email is the fastest route.</p>
-  <div class="links">
-    <a class="pill" href="mailto:devy522003@gmail.com">Email</a>
-    <a class="pill" href="https://linkedin.com/in/devvrat523" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="pill" href="https://github.com/devy52" target="_blank" rel="noopener">GitHub</a>
-    <a class="pill" href="Devvrat_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
-  </div>
-</section>
-<footer>Devvrat Yadav · Hyderabad, India · © 2026</footer>
+</footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual preview">
+  <button class="lightbox-nav prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
   <div class="lightbox-inner">
     <img id="lightboxImg" src="" alt="">
-    <div class="lightbox-cap"><span id="lightboxCap"></span><span>ESC or click to close</span></div>
+    <div class="lightbox-cap"><span id="lightboxCap"></span><span>ESC or click backdrop to close</span></div>
   </div>
+  <button class="lightbox-nav next" id="lbNext" type="button" aria-label="Next image">›</button>
 </div>
 
 <script>
-/* ---- scroll-spy nav ---- */
-const links = document.querySelectorAll('.navlinks a');
-const navSections = ['method','architecture','experience','systems','side-builds','capabilities','credentials'].map(id=>document.getElementById(id));
-const navIo = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      links.forEach(l=>l.classList.remove('active'));
-      const match = document.querySelector(`.navlinks a[href="#${e.target.id}"]`);
-      if(match) match.classList.add('active');
-    }
-  });
-}, { rootMargin:'-45% 0px -50% 0px' });
-navSections.forEach(s=>navIo.observe(s));
-
-/* ---- schematic diagram: wires + interactions ---- */
-const viewport = document.getElementById('schemViewport');
-const track = document.getElementById('schemTrack');
-const svg = document.getElementById('schem-wires');
-
-/* Curated semantic connections instead of uniform all-to-all mesh */
-const CONN = [
-  ['s-input','s-m1'], ['s-input','s-m2'], ['s-input','s-m3'], ['s-input','s-m4'],
-  ['s-m1','s-jobshield'], ['s-m1','s-tenantbook'], ['s-m1','s-mctft'],
-  ['s-m2','s-kalibrag'], ['s-m2','s-graphrag'], ['s-m2','s-jobshield'],
-  ['s-m3','s-reposage'], ['s-m3','s-pdos'], ['s-m3','s-jobshield'],
-  ['s-m4','s-reposage'], ['s-m4','s-kalibrag'], ['s-m4','s-graphrag'], ['s-m4','s-tenantbook'],
-  ['s-reposage','s-cap'], ['s-reposage','s-cred'],
-  ['s-jobshield','s-side'], ['s-jobshield','s-cap'],
-  ['s-graphrag','s-cap'], ['s-graphrag','s-cred'],
-  ['s-kalibrag','s-cap'], ['s-kalibrag','s-cred'],
-  ['s-pdos','s-cap'], ['s-tenantbook','s-cap'],
-  ['s-mctft','s-side'], ['s-mctft','s-cap'],
-  ['s-side','s-outro'], ['s-cap','s-outro'], ['s-cred','s-outro']
-];
-
-function nodeMetrics(id){
-  const el = document.querySelector(`.schem-node[data-id="${id}"] .schem-dot`);
-  const tRect = track.getBoundingClientRect();
-  const r = el.getBoundingClientRect();
-  return { x: r.left - tRect.left + r.width/2, y: r.top - tRect.top + r.height/2, rad: r.width/2 };
-}
-function drawWires(){
-  const w = track.scrollWidth, h = track.clientHeight;
-  svg.setAttribute('width', w); svg.setAttribute('height', h);
-  svg.style.width = w+'px'; svg.style.height = h+'px';
-  svg.innerHTML = '';
-  CONN.forEach(([a,b])=>{
-    const p1 = nodeMetrics(a), p2 = nodeMetrics(b);
-    const x1 = p1.x + p1.rad, y1 = p1.y;
-    const x2 = p2.x - p2.rad, y2 = p2.y;
-    const midX = (x1+x2)/2;
-    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', `M ${x1},${y1} C ${midX},${y1} ${midX},${y2} ${x2},${y2}`);
-    path.dataset.a = a; path.dataset.b = b;
-    svg.appendChild(path);
-  });
-}
-function lightNode(id, color){
-  document.querySelectorAll(`#schem-wires path[data-a="${id}"], #schem-wires path[data-b="${id}"]`).forEach(p=>{
-    p.classList.add('lit'); p.style.setProperty('--lit', color);
-  });
-}
-function unlightNode(id){
-  document.querySelectorAll(`#schem-wires path[data-a="${id}"], #schem-wires path[data-b="${id}"]`).forEach(p=>p.classList.remove('lit'));
-}
-function jumpToNode(node){
-  const target = document.querySelector(node.dataset.target);
-  if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
-}
-document.querySelectorAll('.schem-node').forEach(node=>{
-  const id = node.dataset.id;
-  const color = getComputedStyle(node.querySelector('.schem-dot')).getPropertyValue('--nc').trim();
-  node.addEventListener('mouseenter', ()=> lightNode(id, color));
-  node.addEventListener('mouseleave', ()=> unlightNode(id));
-  node.addEventListener('focus', ()=> lightNode(id, color));
-  node.addEventListener('blur', ()=> unlightNode(id));
-  node.addEventListener('click', ()=> jumpToNode(node));
-  node.addEventListener('keydown', e=>{
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jumpToNode(node); }
-  });
-});
-viewport.addEventListener('wheel', e=>{
-  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-    const canScroll = viewport.scrollWidth > viewport.clientWidth + 1;
-    if (canScroll) { e.preventDefault(); viewport.scrollLeft += e.deltaY; }
-  }
-}, {passive:false});
-
-/* Pointer drag-to-pan without hijacking node clicks */
-let isDown = false, startX = 0, startScroll = 0, dragged = false;
-viewport.addEventListener('pointerdown', e=>{
-  if (e.button !== 0 || e.pointerType === 'touch') return;
-  isDown = true; dragged = false; startX = e.clientX; startScroll = viewport.scrollLeft;
-  viewport.classList.add('dragging');
-});
-window.addEventListener('pointermove', e=>{
-  if (!isDown) return;
-  const dx = e.clientX - startX;
-  if (Math.abs(dx) > 4) dragged = true;
-  viewport.scrollLeft = startScroll - dx;
-});
-window.addEventListener('pointerup', ()=>{
-  if (!isDown) return;
-  isDown = false; viewport.classList.remove('dragging');
-});
-viewport.addEventListener('click', e=>{
-  if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
-}, true);
-
-/* ---- hero boot sequence (keeps h1 & mission immediately visible for LCP) ---- */
 (function(){
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const type1 = document.getElementById('type1'), cur1 = document.getElementById('cur1');
-  const type2 = document.getElementById('type2'), cur2 = document.getElementById('cur2');
-  const cmd1 = 'WhoAmI', cmd2 = 'cat mission.txt';
 
-  if(reduced){ type1.textContent = cmd1; type2.textContent = cmd2; return; }
+  /* ---- scroll progress bar ---- */
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    progressBar.style.width = pct.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
 
-  function typeInto(el, text, speed, done){
-    let i = 0;
-    (function tick(){
-      el.textContent = text.slice(0, i); i++;
-      if(i <= text.length) setTimeout(tick, speed); else if(done) done();
-    })();
+  /* ---- scroll-spy nav + neural-network spine ---- */
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const spineDots = Array.from(document.querySelectorAll('.nn-dot'));
+  const sections = ['top','thinking','work','approach','journey','stack','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        const matchSpine = spineDots.some(d => d.dataset.layer === e.target.id);
+        if (matchSpine) spineDots.forEach(d => d.classList.toggle('active', d.dataset.layer === e.target.id));
+      }
+    });
+  }, { rootMargin:'-35% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  /* ---- mobile drawer ---- */
+  const menuBtn = document.getElementById('menuBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  function setDrawer(open){
+    menuBtn.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+    drawer.classList.toggle('open', open);
+  }
+  menuBtn.addEventListener('click', () => setDrawer(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
+
+  /* ---- scroll reveal ---- */
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if (reduced){
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const revIo = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('in');
+          revIo.unobserve(e.target);
+        }
+      });
+    }, { threshold:0.06, rootMargin:'0px 0px -30px 0px' });
+    reveals.forEach(el => revIo.observe(el));
+    /* safety fallback so tall sections never stall hidden */
+    setTimeout(() => {
+      reveals.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.1) el.classList.add('in');
+      });
+    }, 900);
   }
 
-  cur1.classList.add('show');
-  typeInto(type1, cmd1, 32, ()=>{
-    cur1.classList.remove('show');
-    cur2.classList.add('show');
-    typeInto(type2, cmd2, 26, ()=>{
-      cur2.classList.remove('show');
+  /* ---- proof panel count-up (runs once) ---- */
+  if (!reduced){
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const pad = parseInt(el.dataset.pad || '0', 10);
+      const dur = 760;
+      const start = performance.now();
+      function tick(now){
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = dec > 0 ? val.toFixed(dec) : String(Math.round(val)).padStart(pad, '0');
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = dec > 0 ? target.toFixed(dec) : String(Math.round(target)).padStart(pad, '0');
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---- Demo | Benchmark media tabs ---- */
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = group.querySelectorAll('.media-tab');
+    const panels = group.querySelectorAll('.media-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.tab;
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach(p => p.classList.toggle('active', p.dataset.panel === key));
+      });
     });
   });
-})();
 
-/* ---- copy email to clipboard ---- */
-(function(){
-  const emailPill = document.getElementById('emailPill');
-  if(!emailPill) return;
-  emailPill.addEventListener('click', function(){
-    if(!navigator.clipboard) return;
-    navigator.clipboard.writeText('devy522003@gmail.com').then(()=>{
-      const original = emailPill.textContent;
-      emailPill.textContent = 'Copied ✓';
-      setTimeout(()=>{ emailPill.textContent = original; }, 1600);
-    }).catch(()=>{});
+  /* ---- Approach 4-layer accordion (one open at a time) ---- */
+  const accItems = Array.from(document.querySelectorAll('#approachAcc .acc-item'));
+  accItems.forEach(item => {
+    const btn = item.querySelector('.acc-trigger');
+    btn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      accItems.forEach(other => {
+        const open = other === item && willOpen;
+        other.classList.toggle('open', open);
+        other.querySelector('.acc-trigger').setAttribute('aria-expanded', String(open));
+      });
+    });
   });
-})();
 
-window.addEventListener('load', ()=>{ drawWires(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires); });
-window.addEventListener('resize', ()=>{ clearTimeout(window._rw); window._rw = setTimeout(drawWires, 150); });
+  /* ---- Start-with-context mailto builder (no backend storage) ---- */
+  const ctxForm = document.getElementById('ctxForm');
+  if (ctxForm){
+    ctxForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = (document.getElementById('ctxName').value || '').trim();
+      const from = (document.getElementById('ctxFrom').value || '').trim();
+      const msg = (document.getElementById('ctxMsg').value || '').trim();
+      const subj = name ? `Hello from ${name}` : 'Reaching out via your portfolio';
+      const parts = [];
+      if (msg) parts.push(msg);
+      if (name || from) parts.push('\n— ' + [name, from].filter(Boolean).join(' · '));
+      const body = parts.join('\n') || 'Hi Devvrat, saw your portfolio and wanted to connect.';
+      window.location.href = 'mailto:devy522003@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    });
+  }
 
-/* ---- click-to-zoom lightbox for project visuals ---- */
-(function(){
+  /* ---- Copy email button with inline SVG check swap ---- */
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyIcon = document.getElementById('copyIcon');
+  const svgCopy = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const svgCheck = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  if (copyBtn && copyIcon){
+    copyBtn.addEventListener('click', () => {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText('devy522003@gmail.com').then(() => {
+        copyBtn.classList.add('copied');
+        copyIcon.innerHTML = svgCheck;
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyIcon.innerHTML = svgCopy;
+        }, 1600);
+      }).catch(() => {});
+    });
+  }
+
+  /* ---- IBM courses aria-expanded sync ---- */
+  const ibmCourses = document.getElementById('ibmCourses');
+  if (ibmCourses){
+    const sum = ibmCourses.querySelector('summary');
+    ibmCourses.addEventListener('toggle', () => sum && sum.setAttribute('aria-expanded', String(ibmCourses.open)));
+  }
+
+  /* ---- Interactive Carousels + Lightbox with keyboard stepping ---- */
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
   const lbCap = document.getElementById('lightboxCap');
-  if(!lb) return;
-  function close(){ lb.classList.remove('open'); lbImg.src = ''; }
-  document.querySelectorAll('figure[data-zoom]').forEach(fig=>{
-    fig.addEventListener('click', ()=>{
-      const img = fig.querySelector('img');
-      const cap = fig.querySelector('figcaption span');
-      if(!img) return;
-      lbImg.src = img.src; lbImg.alt = img.alt;
-      lbCap.textContent = cap ? cap.textContent : img.alt;
-      lb.classList.add('open');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  let activeCarouselApi = null;
+
+  function openLb(src, alt, caption, carouselApi){
+    activeCarouselApi = carouselApi || null;
+    lb.classList.toggle('has-nav', Boolean(activeCarouselApi));
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = caption || alt || '';
+    lb.classList.add('open');
+  }
+  function closeLb(){
+    lb.classList.remove('open', 'has-nav');
+    activeCarouselApi = null;
+    setTimeout(() => { if (!lb.classList.contains('open')) lbImg.src = ''; }, 260);
+  }
+  lbPrev.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activeCarouselApi) activeCarouselApi.step(-1, true);
+  });
+  lbNext.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activeCarouselApi) activeCarouselApi.step(1, true);
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft' && activeCarouselApi) activeCarouselApi.step(-1, true);
+    else if (e.key === 'ArrowRight' && activeCarouselApi) activeCarouselApi.step(1, true);
+  });
+
+  document.querySelectorAll('.media-frame[data-zoom]').forEach(frame => {
+    frame.addEventListener('click', () => {
+      const img = frame.querySelector('img');
+      const capEl = frame.parentElement.querySelector('.media-cap span');
+      if (!img) return;
+      openLb(img.src, img.alt, capEl ? capEl.textContent : img.alt, null);
     });
   });
-  lb.addEventListener('click', close);
-  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+
+  document.querySelectorAll('[data-carousel]').forEach(el => {
+    const slides = Array.from(el.querySelectorAll('.car-slide'));
+    const dotsWrap = el.querySelector('.car-dots');
+    const infoNum = el.querySelector('.car-info b');
+    const infoLbl = el.querySelector('.car-lbl');
+    const prevBtn = el.querySelector('.car-btn.prev');
+    const nextBtn = el.querySelector('.car-btn.next');
+    const playBtn = el.querySelector('.car-btn.play');
+    const stage = el.querySelector('.car-stage');
+    if (!slides.length) return;
+
+    let idx = 0;
+    let playing = !reduced;
+    let hovered = false;
+    let timer = null;
+
+    const dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'car-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      d.addEventListener('click', () => { go(i, true); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    function syncPlayBtn(){
+      playBtn.textContent = playing ? '❚❚' : '▶';
+      playBtn.setAttribute('aria-label', playing ? 'Pause auto-advance' : 'Play auto-advance');
+    }
+    function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+    function startTimer(){
+      stopTimer();
+      if (!playing || hovered) return;
+      timer = setInterval(() => go(idx + 1, false), 3600);
+    }
+
+    function go(nextIdx, userInitiated){
+      idx = (nextIdx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      const pad = n => String(n).padStart(2, '0');
+      const cap = slides[idx].dataset.caption || '';
+      infoNum.textContent = `${pad(idx + 1)}/${pad(slides.length)}`;
+      infoLbl.textContent = cap;
+      if (lb.classList.contains('open') && activeCarouselApi === api){
+        const img = slides[idx].querySelector('img');
+        if (img){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = `${pad(idx + 1)}/${pad(slides.length)} · ${cap}`;
+        }
+      }
+      if (userInitiated && playing){ playing = false; syncPlayBtn(); stopTimer(); }
+    }
+
+    const api = { step: (delta, userInitiated) => go(idx + delta, userInitiated) };
+
+    prevBtn.addEventListener('click', () => go(idx - 1, true));
+    nextBtn.addEventListener('click', () => go(idx + 1, true));
+    playBtn.addEventListener('click', () => {
+      playing = !playing; syncPlayBtn();
+      if (playing) startTimer(); else stopTimer();
+    });
+    el.addEventListener('mouseenter', () => { hovered = true; stopTimer(); });
+    el.addEventListener('mouseleave', () => { hovered = false; startTimer(); });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(idx - 1, true); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); go(idx + 1, true); }
+    });
+    stage.addEventListener('click', () => {
+      const img = slides[idx].querySelector('img');
+      if (!img) return;
+      const pad = n => String(n).padStart(2, '0');
+      openLb(img.src, img.alt, `${pad(idx + 1)}/${pad(slides.length)} · ${slides[idx].dataset.caption || ''}`, api);
+    });
+
+    syncPlayBtn();
+    startTimer();
+  });
 })();
 </script>
 </body>
