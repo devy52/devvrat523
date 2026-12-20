@@ -184,7 +184,7 @@
   .proj-media figure{ margin:0; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#090b0e; cursor:zoom-in; transition:border-color .25s ease; }
   .proj-media figure:hover{ border-color:rgba(79,209,197,.45); }
   .proj-media img{ display:block; width:100%; flex:1; height:auto; max-height:360px; object-fit:cover; object-position:top center; }
-  .proj-media figure.chart img{ object-fit:contain; max-height:none; background:#0b0d10; }
+  .proj-media figure.chart img, .proj-media figure.gif img{ object-fit:contain; max-height:none; background:#0b0d10; }
   .proj-media figcaption{ padding:7px 11px; margin-top:auto; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-2); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
   .lightbox{ position:fixed; inset:0; z-index:90; background:rgba(4,5,7,.9); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
   .lightbox.open{ display:flex; }
@@ -371,9 +371,8 @@
     <p class="ctx">Dec 2026 · FastAPI docs &amp; issues copilot</p>
     <p class="qline">“How do you ship a support copilot that refuses to hallucinate or leak cross-tenant context?”</p>
     <p class="desc">Cited-RAG and bounded-agent copilot over the FastAPI repository's docs and issues: hybrid retrieval (pgvector + PostgreSQL FTS, RRF, MiniLM cross-encoder reranking), code-validated citations, and explicit refusal on weak evidence. Enforces SQL-level ACLs across two simulated tenants with layered prompt-injection defenses — achieving 0 leaks (12 ACL cases) and 0% attack success (16 injection cases) on offline suites, a SHA-256 human-approval gate on maintainer replies, and 139 pytest passed in CI (120 unit, 13 security, 6 E2E). Full Config A–E live ablation awaits provider keys and ingested DB.</p>
-    <div class="proj-media two">
-      <figure data-zoom><img src="assets/reposage-chat.png" alt="RepoSage grounded answer UI with inline citations [1][2][3] and ACL Public only badge" loading="lazy"><figcaption><span>Copilot chat · inline citations &amp; ACL badge</span><span>click to zoom</span></figcaption></figure>
-      <figure data-zoom><img src="assets/reposage-eval.png" alt="RepoSage Evaluation and Security Dashboard showing 0 cross-tenant leaks, 0.000 ASR, and dry-run disclosure" loading="lazy"><figcaption><span>/eval · 0 leaks, 0.000 ASR, dry-run disclosure</span><span>click to zoom</span></figcaption></figure>
+    <div class="proj-media">
+      <figure class="gif" data-zoom><img src="assets/reposage-demo.gif" alt="RepoSage animated walkthrough showing grounded citations, 5-span execution trace inspector, /eval security dashboard, and bootstrap CI chart" loading="lazy"><figcaption><span>Interactive walkthrough · citations → trace → /eval → CI</span><span>click to zoom</span></figcaption></figure>
     </div>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Postgres/pgvector</span><span class="chip">Next.js</span><span class="chip">Cross-Encoder</span></div>
@@ -390,7 +389,8 @@
     <p class="ctx">Open-source Evaluation Harness · TestPyPI pre-release · Dec 2026</p>
     <p class="qline">“Why should an evaluator prove each claim from context — and honestly score abstention — instead of asking for one opaque number?”</p>
     <p class="desc">Standalone, config-driven evaluation framework for claim-proof faithfulness and subgraph grounding across RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 smoke matrix, 420 passing tests (0 skipped), pyright clean, and bandit clean (0 Medium/High). Shadow-benchmarked against ragas, ragchecker, trulens, and deepeval:</p>
-    <div class="proj-media">
+    <div class="proj-media two">
+      <figure class="chart" data-zoom><img src="assets/kalibrag-demo.gif" alt="kalibrag v0.3.6 zero-key CLI run animated demo" loading="lazy"><figcaption><span>CLI walkthrough · kalibrag 0.3.6 (zero-key example)</span><span>click to zoom</span></figcaption></figure>
       <figure class="chart" data-zoom><img src="assets/kalibrag-benchmark.svg" alt="KalibRAG shadow benchmark ITT accuracy chart vs ragas and deepeval across Pooled-1800, Core-700, RAGBench, and FRAMES Arm B" loading="lazy"><figcaption><span>Shadow benchmark · ITT accuracy % vs. ragas &amp; deepeval</span><span>click to zoom</span></figcaption></figure>
     </div>
     <table class="mini-bench">
@@ -418,7 +418,7 @@
     <p class="qline">“How do you keep an LLM from inventing a risk score when real job seekers rely on the verdict?”</p>
     <p class="desc">Tool-calling agent that verifies job postings and off-platform recruiter messages against live evidence: WHOIS domain age, web search, typosquat similarity to confirmed official domains, and live ATS hiring footprint. Scoring stays out of the LLM — a pure-Python, point-by-point risk ledger overrides any model score, with a code-only fallback. Benchmarked on 60 real-world cases (30 scams / 30 legitimate across India, US, UK, Global): 0.920 Precision, 0.767 Recall, 0.836 F1, 0.850 Accuracy, 0 runtime errors.</p>
     <div class="proj-media">
-      <figure data-zoom><img src="assets/jobshield-ledger.png" alt="JobShield live verdict showing 100/100 High Risk gauge and pure-Python Deterministic Score Ledger" loading="lazy"><figcaption><span>Live verdict · Amazon typosquat sample &amp; code-scored ledger</span><span>click to zoom</span></figcaption></figure>
+      <figure class="gif" data-zoom><img src="assets/jobshield-demo.gif" alt="JobShield animated walkthrough showing posting input, 100/100 High Risk verdict, grounded evidence, live footprint, Deterministic Score Ledger, and agent trace" loading="lazy"><figcaption><span>Live walkthrough · paste → verdict → evidence → ledger → trace</span><span>click to zoom</span></figcaption></figure>
     </div>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Tool-Calling Agent</span><span class="chip">Docker</span><span class="chip">Render</span></div>
