@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-label="GraphRAG 50-question empirical benchmark vs vector-only baseline">
+  <rect width="840" height="310" rx="14" fill="#0b0d10"/>
+  <rect x="0.5" y="0.5" width="839" height="309" rx="13.5" fill="none" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#eef1f2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" font-weight="600">HYBRID GRAPHRAG · 50-QUESTION BENCHMARK (3-RUN REPEATABILITY)</text>
+  <text x="28" y="53" fill="#868d95" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5">Neo4j + pgvector + bounded LangGraph refinement (~399ms) vs. vector-only baseline · 0% invalid citations</text>
+
+  <!-- Legend -->
+  <g transform="translate(510, 23)" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10.5" fill="#cfd3d7">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#4fd1c5"/>
+    <text x="15" y="9">Hybrid GraphRAG</text>
+    <rect x="140" y="0" width="10" height="10" rx="2" fill="#5e6670"/>
+    <text x="155" y="9">Vector Baseline</text>
+  </g>
+
+  <!-- Grid lines (x=220 to x=760 => width=540 for 0-100%) -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <line x1="220" y1="78" x2="220" y2="262"/>
+    <line x1="355" y1="78" x2="355" y2="262" stroke-dasharray="3 4"/>
+    <line x1="490" y1="78" x2="490" y2="262" stroke-dasharray="3 4"/>
+    <line x1="625" y1="78" x2="625" y2="262" stroke-dasharray="3 4"/>
+    <line x1="760" y1="78" x2="760" y2="262"/>
+  </g>
+  <g font-family="'IBM Plex Mono', Consolas, monospace" font-size="10" fill="#6e747b" text-anchor="middle">
+    <text x="220" y="279">0%</text>
+    <text x="355" y="279">25%</text>
+    <text x="490" y="279">50%</text>
+    <text x="625" y="279">75%</text>
+    <text x="760" y="279">100%</text>
+  </g>
+
+  <!-- Row 1: Mean Fact Score (87.2 vs 54.2) -->
+  <g transform="translate(0, 86)">
+    <text x="28" y="15" fill="#eef1f2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="600">Mean Fact Score</text>
+    <text x="28" y="29" fill="#6fcf7d" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">+61.0% relative gain</text>
+    <rect x="220" y="2" width="471" height="12" rx="2" fill="#4fd1c5"/>
+    <text x="698" y="12" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10" font-weight="600">0.872 ±0.006</text>
+    <rect x="220" y="16" width="293" height="12" rx="2" fill="#5e6670"/>
+    <text x="520" y="26" fill="#868d95" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">0.542</text>
+  </g>
+
+  <!-- Row 2: Strict Success (75.0 vs 35.0) -->
+  <g transform="translate(0, 132)">
+    <text x="28" y="15" fill="#eef1f2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="600">Strict Success</text>
+    <text x="28" y="29" fill="#6fcf7d" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">30±1/40 vs 14/40 (+114%)</text>
+    <rect x="220" y="2" width="405" height="12" rx="2" fill="#4fd1c5"/>
+    <text x="632" y="12" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10" font-weight="600">75.0%</text>
+    <rect x="220" y="16" width="189" height="12" rx="2" fill="#5e6670"/>
+    <text x="416" y="26" fill="#868d95" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">35.0%</text>
+  </g>
+
+  <!-- Row 3: 3-Hop Fact Score (96.7 vs 40.0) -->
+  <g transform="translate(0, 178)">
+    <text x="28" y="15" fill="#eef1f2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="600">3-Hop Fact Score</text>
+    <text x="28" y="29" fill="#6fcf7d" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">+141.7% multi-hop gain</text>
+    <rect x="220" y="2" width="522" height="12" rx="2" fill="#4fd1c5"/>
+    <text x="749" y="12" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10" font-weight="600">0.967 ±0.029</text>
+    <rect x="220" y="16" width="216" height="12" rx="2" fill="#5e6670"/>
+    <text x="443" y="26" fill="#868d95" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">0.400</text>
+  </g>
+
+  <!-- Row 4: Substantive Recall (71.8 vs 28.2) -->
+  <g transform="translate(0, 224)">
+    <text x="28" y="15" fill="#eef1f2" font-family="'IBM Plex Mono', Consolas, monospace" font-size="11.5" font-weight="600">Substantive Recall</text>
+    <text x="28" y="29" fill="#6fcf7d" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">+154.5% evidence recovery</text>
+    <rect x="220" y="2" width="388" height="12" rx="2" fill="#4fd1c5"/>
+    <text x="615" y="12" fill="#4fd1c5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10" font-weight="600">0.718</text>
+    <rect x="220" y="16" width="152" height="12" rx="2" fill="#5e6670"/>
+    <text x="379" y="26" fill="#868d95" font-family="'IBM Plex Mono', Consolas, monospace" font-size="10">0.282</text>
+  </g>
+
+  <text x="28" y="298" fill="#6e747b" font-family="'IBM Plex Mono', Consolas, monospace" font-size="9.5">Source: GraphRAG-For-Enterprise-Data-Arxiv- README · 10/10 OOS abstention · 100% routing determinism · P50 latency 5.9s (remote NIM transit)</text>
+</svg>

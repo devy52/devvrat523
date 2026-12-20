@@ -176,7 +176,21 @@
   .proj .flag{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--c-system); letter-spacing:.1em; text-transform:uppercase; }
   .proj .sub{ color:var(--ink-1); font-size:13px; margin:0 0 6px; }
   .proj .ctx{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-2); margin-bottom:14px; }
+  .proj .qline{ font-size:13px; color:var(--c-input); font-style:italic; margin:0 0 14px; opacity:.92; }
   .proj p.desc{ font-size:13.5px; color:#cfd3d7; line-height:1.7; margin:0 0 16px; }
+  .proj-media{ margin:0 0 18px; display:grid; gap:12px; grid-template-columns:1fr; }
+  .proj-media.two{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  @media (max-width:640px){ .proj-media.two{ grid-template-columns:1fr; } }
+  .proj-media figure{ margin:0; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#090b0e; cursor:zoom-in; transition:border-color .25s ease; }
+  .proj-media figure:hover{ border-color:rgba(79,209,197,.45); }
+  .proj-media img{ display:block; width:100%; flex:1; height:auto; max-height:360px; object-fit:cover; object-position:top center; }
+  .proj-media figure.chart img{ object-fit:contain; max-height:none; background:#0b0d10; }
+  .proj-media figcaption{ padding:7px 11px; margin-top:auto; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-2); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
+  .lightbox{ position:fixed; inset:0; z-index:90; background:rgba(4,5,7,.9); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+  .lightbox.open{ display:flex; }
+  .lightbox-inner{ max-width:1180px; width:100%; display:flex; flex-direction:column; gap:10px; }
+  .lightbox img{ width:100%; max-height:82vh; object-fit:contain; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:#0b0d10; }
+  .lightbox-cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-1); display:flex; justify-content:space-between; gap:12px; }
   .proj-foot{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .proj-links{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
   .chips{ display:flex; flex-wrap:wrap; gap:6px; }
@@ -355,7 +369,12 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/reposage.py</span></div>
     <div class="proj-head"><h3>RepoSage <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Cited-RAG Support Copilot</span></h3><span class="flag">Flagship</span></div>
     <p class="ctx">Dec 2026 · FastAPI docs &amp; issues copilot</p>
+    <p class="qline">“How do you ship a support copilot that refuses to hallucinate or leak cross-tenant context?”</p>
     <p class="desc">Cited-RAG and bounded-agent copilot over the FastAPI repository's docs and issues: hybrid retrieval (pgvector + PostgreSQL FTS, RRF, MiniLM cross-encoder reranking), code-validated citations, and explicit refusal on weak evidence. Enforces SQL-level ACLs across two simulated tenants with layered prompt-injection defenses — achieving 0 leaks (12 ACL cases) and 0% attack success (16 injection cases) on offline suites, a SHA-256 human-approval gate on maintainer replies, and 139 pytest passed in CI (120 unit, 13 security, 6 E2E). Full Config A–E live ablation awaits provider keys and ingested DB.</p>
+    <div class="proj-media two">
+      <figure data-zoom><img src="assets/reposage-chat.png" alt="RepoSage grounded answer UI with inline citations [1][2][3] and ACL Public only badge" loading="lazy"><figcaption><span>Copilot chat · inline citations &amp; ACL badge</span><span>click to zoom</span></figcaption></figure>
+      <figure data-zoom><img src="assets/reposage-eval.png" alt="RepoSage Evaluation and Security Dashboard showing 0 cross-tenant leaks, 0.000 ASR, and dry-run disclosure" loading="lazy"><figcaption><span>/eval · 0 leaks, 0.000 ASR, dry-run disclosure</span><span>click to zoom</span></figcaption></figure>
+    </div>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Postgres/pgvector</span><span class="chip">Next.js</span><span class="chip">Cross-Encoder</span></div>
       <div class="proj-stat mono"><b>139</b><span>CI tests passed</span></div>
@@ -369,7 +388,11 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/kalibrag.py</span></div>
     <div class="proj-head"><h3>KalibRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Claim-Proof RAG Evaluation Framework</span></h3><span class="flag">Beta · v0.3.6</span></div>
     <p class="ctx">Open-source Evaluation Harness · TestPyPI pre-release · Dec 2026</p>
+    <p class="qline">“Why should an evaluator prove each claim from context — and honestly score abstention — instead of asking for one opaque number?”</p>
     <p class="desc">Standalone, config-driven evaluation framework for claim-proof faithfulness and subgraph grounding across RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 smoke matrix, 420 passing tests (0 skipped), pyright clean, and bandit clean (0 Medium/High). Shadow-benchmarked against ragas, ragchecker, trulens, and deepeval:</p>
+    <div class="proj-media">
+      <figure class="chart" data-zoom><img src="assets/kalibrag-benchmark.svg" alt="KalibRAG shadow benchmark ITT accuracy chart vs ragas and deepeval across Pooled-1800, Core-700, RAGBench, and FRAMES Arm B" loading="lazy"><figcaption><span>Shadow benchmark · ITT accuracy % vs. ragas &amp; deepeval</span><span>click to zoom</span></figcaption></figure>
+    </div>
     <table class="mini-bench">
       <thead><tr><th>Benchmark</th><th>kalibrag</th><th>ragas</th><th>deepeval</th></tr></thead>
       <tbody>
@@ -392,7 +415,11 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/jobshield.py</span></div>
     <div class="proj-head"><h3>JobShield <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Evidence-Grounded Job Scam Verification Agent</span></h3><span class="flag">Live</span></div>
     <p class="ctx">AMD Developer Hackathon, ACT II — Unicorn Track · Redesigned Jul–Dec 2026</p>
+    <p class="qline">“How do you keep an LLM from inventing a risk score when real job seekers rely on the verdict?”</p>
     <p class="desc">Tool-calling agent that verifies job postings and off-platform recruiter messages against live evidence: WHOIS domain age, web search, typosquat similarity to confirmed official domains, and live ATS hiring footprint. Scoring stays out of the LLM — a pure-Python, point-by-point risk ledger overrides any model score, with a code-only fallback. Benchmarked on 60 real-world cases (30 scams / 30 legitimate across India, US, UK, Global): 0.920 Precision, 0.767 Recall, 0.836 F1, 0.850 Accuracy, 0 runtime errors.</p>
+    <div class="proj-media">
+      <figure data-zoom><img src="assets/jobshield-ledger.png" alt="JobShield live verdict showing 100/100 High Risk gauge and pure-Python Deterministic Score Ledger" loading="lazy"><figcaption><span>Live verdict · Amazon typosquat sample &amp; code-scored ledger</span><span>click to zoom</span></figcaption></figure>
+    </div>
     <div class="proj-foot">
       <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Tool-Calling Agent</span><span class="chip">Docker</span><span class="chip">Render</span></div>
       <div class="proj-stat mono"><b>0.920</b><span>precision (60-case eval)</span></div>
@@ -407,7 +434,12 @@
     <div class="termbar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="path">~/systems/graphrag.py</span></div>
     <div class="proj-head"><h3>GraphRAG <span style="color:var(--ink-2);font-weight:400;font-size:14px;">— Dual-Store Enterprise Retrieval</span></h3></div>
     <p class="ctx">Enterprise RAG System · Oct 2026</p>
+    <p class="qline">“Where does vector-only RAG break on multi-hop technical questions — and how much does explicit graph topology recover?”</p>
     <p class="desc">Dual-store Neo4j and pgvector GraphRAG over arXiv papers with bounded LangGraph evidence refinement (~399ms), a deterministic AST citation gate, and a Material 3 UI. Evaluated across 3 independent runs with 100% retrieval and routing determinism across all 50 canonical queries (P50 latency 5.9s, dominated by remote inference transit):</p>
+    <div class="proj-media two">
+      <figure data-zoom><img src="assets/graphrag-knowledge-graph.png" alt="Enterprise GraphRAG interactive knowledge graph view with Paper, Method, Dataset, Author, and Topic ontology legend" loading="lazy"><figcaption><span>Neo4j ontology graph · 71 nodes / 150 edges</span><span>click to zoom</span></figcaption></figure>
+      <figure class="chart" data-zoom><img src="assets/graphrag-benchmark.svg" alt="Hybrid GraphRAG 50-question benchmark comparison chart vs vector-only baseline" loading="lazy"><figcaption><span>50-Q empirical benchmark · 3-run repeatability</span><span>click to zoom</span></figcaption></figure>
+    </div>
     <table class="mini-bench">
       <thead><tr><th>50-Q Metric</th><th>Vector Baseline</th><th>Hybrid GraphRAG</th><th>Gain</th></tr></thead>
       <tbody>
@@ -543,6 +575,13 @@
   </div>
 </section>
 <footer>Devvrat Yadav · Hyderabad, India · © 2026</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual preview">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap"><span id="lightboxCap"></span><span>ESC or click to close</span></div>
+  </div>
+</div>
 
 <script>
 /* ---- scroll-spy nav ---- */
@@ -697,6 +736,27 @@ viewport.addEventListener('click', e=>{
 
 window.addEventListener('load', ()=>{ drawWires(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires); });
 window.addEventListener('resize', ()=>{ clearTimeout(window._rw); window._rw = setTimeout(drawWires, 150); });
+
+/* ---- click-to-zoom lightbox for project visuals ---- */
+(function(){
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  if(!lb) return;
+  function close(){ lb.classList.remove('open'); lbImg.src = ''; }
+  document.querySelectorAll('figure[data-zoom]').forEach(fig=>{
+    fig.addEventListener('click', ()=>{
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption span');
+      if(!img) return;
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent : img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
 </script>
 </body>
 </html>
