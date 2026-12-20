@@ -437,7 +437,7 @@
     <p class="qline">“Where does vector-only RAG break on multi-hop technical questions — and how much does explicit graph topology recover?”</p>
     <p class="desc">Dual-store Neo4j and pgvector GraphRAG over arXiv papers with bounded LangGraph evidence refinement (~399ms), a deterministic AST citation gate, and a Material 3 UI. Evaluated across 3 independent runs with 100% retrieval and routing determinism across all 50 canonical queries (P50 latency 5.9s, dominated by remote inference transit):</p>
     <div class="proj-media two">
-      <figure data-zoom><img src="assets/graphrag-knowledge-graph.png" alt="Enterprise GraphRAG interactive knowledge graph view with Paper, Method, Dataset, Author, and Topic ontology legend" loading="lazy"><figcaption><span>Neo4j ontology graph · 71 nodes / 150 edges</span><span>click to zoom</span></figcaption></figure>
+      <figure class="gif" data-zoom><img src="assets/graphrag-demo.gif" alt="Enterprise GraphRAG live walkthrough showing pgvector + Neo4j chat, GRAPH route, citation verification modal, 71-node knowledge graph, and telemetry" loading="lazy"><figcaption><span>Live walkthrough · query → cite modal → graph → telemetry</span><span>click to zoom</span></figcaption></figure>
       <figure class="chart" data-zoom><img src="assets/graphrag-benchmark.svg" alt="Hybrid GraphRAG 50-question benchmark comparison chart vs vector-only baseline" loading="lazy"><figcaption><span>50-Q empirical benchmark · 3-run repeatability</span><span>click to zoom</span></figcaption></figure>
     </div>
     <table class="mini-bench">
