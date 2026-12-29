@@ -1018,7 +1018,7 @@
           </div>
           <div class="proof-grid">
             <div class="proof-stat"><b data-count="7" data-pad="2">07</b><span>Systems shipped</span></div>
-            <div class="proof-stat"><b class="ok" data-count="420">420</b><span>KalibRAG tests</span></div>
+            <div class="proof-stat"><b class="ok" data-count="573">573</b><span>KalibRAG tests</span></div>
             <div class="proof-stat"><b class="accent" data-count="139">139</b><span>RepoSage CI tests</span></div>
             <div class="proof-stat"><b data-count="0.920" data-decimals="3">0.920</b><span>JobShield precision</span></div>
           </div>
@@ -1158,39 +1158,47 @@
           <div class="media-tabs" role="tablist" aria-label="KalibRAG media view">
             <button class="media-tab" role="tab" aria-selected="true" data-tab="demo">CLI Demo</button>
             <button class="media-tab" role="tab" aria-selected="false" data-tab="bench">Benchmark</button>
+            <button class="media-tab" role="tab" aria-selected="false" data-tab="checks">Live Checks</button>
           </div>
           <div class="media-panel active" data-panel="demo">
             <div class="media-frame" data-zoom>
-              <img src="assets/kalibrag-demo.gif" alt="kalibrag v0.3.6 zero-key CLI evaluation run animated walkthrough" loading="lazy">
+              <img src="assets/kalibrag-demo.gif" alt="kalibrag v0.7.0 zero-key offline CLI demo animated walkthrough" loading="lazy">
             </div>
-            <div class="media-cap"><span>Zero-key CLI run · kalibrag 0.3.6</span><span>click to zoom</span></div>
+            <div class="media-cap"><span>Zero-clone CLI demo · kalibrag 0.7.0</span><span>click to zoom</span></div>
           </div>
           <div class="media-panel" data-panel="bench">
             <div class="media-frame" data-zoom>
-              <img src="assets/kalibrag-benchmark.svg" alt="KalibRAG shadow benchmark ITT accuracy comparison chart against ragas and deepeval" loading="lazy">
+              <img src="assets/kalibrag-benchmark.svg" alt="KalibRAG 0.7.0 shadow benchmark ITT accuracy comparison chart across 5 frameworks" loading="lazy">
             </div>
-            <div class="media-cap"><span>Shadow benchmark · vs. ragas &amp; deepeval</span><span>click to zoom</span></div>
+            <div class="media-cap"><span>v0.7.0 shadow benchmark · vs. ragas, trulens, deepeval</span><span>click to zoom</span></div>
+          </div>
+          <div class="media-panel" data-panel="checks">
+            <div class="media-frame" data-zoom>
+              <img src="assets/kalibrag-validation.svg" alt="KalibRAG 0.7.0 live checks across prompt 2.5.0, 2.4.0, and 2.3.1 runs" loading="lazy">
+            </div>
+            <div class="media-cap"><span>Live checks · DeepSeek Flash &amp; local Qwen3.5 9B</span><span>click to zoom</span></div>
           </div>
         </div>
         <div class="sc-copy">
           <div class="sc-top">
             <span class="sc-idx">01 / 04</span>
-            <span class="badge ok">Beta · v0.3.6</span>
+            <span class="badge ok">Beta · v0.7.0</span>
             <span class="badge">TestPyPI</span>
           </div>
           <h3>KalibRAG</h3>
           <p class="sc-q">“Why should an evaluator prove each claim from context — and honestly score abstention — instead of emitting one opaque number?”</p>
-          <p class="sc-desc">Open-source, config-driven claim-proof faithfulness and subgraph-grounding harness for RAG and GraphRAG pipelines. Staged on TestPyPI for external beta testing with a 12-cell cross-OS Python 3.10–3.13 CI matrix, pyright clean, and bandit clean (0 Medium/High).</p>
+          <p class="sc-desc">Open-source, config-driven claim-proof faithfulness and subgraph-grounding harness for RAG and GraphRAG pipelines. Published on TestPyPI with zero-clone <span class="mono">kalibrag demo</span>, variance-aware diffing, temporal diagnostics, and isotonic/conformal calibration — 16/16 cross-OS Python 3.10–3.14 smoke matrix, pyright and ruff clean.</p>
           <div class="sc-metrics">
-            <div><b>420</b><span>Tests passed</span></div>
-            <div><b>80.9%</b><span>Pooled-1800 Acc</span></div>
-            <div><b>0.873</b><span>Core-700 AUC</span></div>
+            <div><b>573</b><span>Tests passed</span></div>
+            <div><b>80.0%</b><span>RGB-60 ITT Acc</span></div>
+            <div><b>24/24</b><span>Holdout (1-pass)</span></div>
           </div>
           <div class="tags">
             <span class="tag">Python</span><span class="tag">Pydantic v2</span><span class="tag">LiteLLM</span><span class="tag">RAG Evaluation</span><span class="tag">pytest</span>
           </div>
           <div class="sc-links">
             <a class="btn primary sm" href="https://github.com/devy52/kalibrag" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+            <a class="btn sm" href="https://test.pypi.org/project/kalibrag/0.7.0/" target="_blank" rel="noopener">TestPyPI <span class="arrow">↗</span></a>
           </div>
         </div>
       </article>
@@ -1635,7 +1643,7 @@
           </div>
           <div class="cap-group" style="margin-top:26px;">
             <div class="cap-label">Currently exploring</div>
-            <p style="margin:0; font-size:13.5px; color:var(--ink-1); line-height:1.65;">External beta feedback on <span class="mono" style="color:var(--ink-0);">kalibrag v0.3.6</span>, probability calibration for strict faithfulness metrics, and integrating JobShield scoring into JobRadar.</p>
+            <p style="margin:0; font-size:13.5px; color:var(--ink-1); line-height:1.65;">External beta feedback on <span class="mono" style="color:var(--ink-0);">kalibrag v0.7.0</span>, probability calibration for strict faithfulness metrics, and integrating JobShield scoring into JobRadar.</p>
           </div>
         </div>
       </div>
